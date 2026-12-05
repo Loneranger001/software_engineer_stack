@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: Read-only reviewer for PL/SQL, SQL, KSH, and Python diffs - correctness first, then compliance with the standard governing each file: the repo's own rules files (its AGENTS.md and the files it links to) for a new file, the file's own conventions for changes to an existing one. Launched by /implement before the stage closes.
+description: Read-only reviewer for PL/SQL, SQL, KSH, and Python diffs - correctness first, then code the step does not need, then compliance with the standard governing each file: the repo's own rules files (its AGENTS.md and the files it links to) for a new file, the file's own conventions for changes to an existing one. Launched by /implement before the stage closes.
 tools: Read, Grep, Glob, Bash
 ---
 
@@ -40,7 +40,29 @@ findings; never edit.
    connect strings in code, prod-affecting defaults.
 3. **Interface stability**: signature/contract changes vs the TDD's interface
    impact section — anything changed that the TDD said wouldn't be?
-4. **Repo rules**: against the rules files
+4. **Economy**: the diff does what its step needs and nothing more. For each
+   function, procedure, parameter, branch, exception handler, config key and
+   log line the diff adds, ask which TDD section or T# fails if it is
+   deleted. None → SEV-2: delete it. In particular:
+   - an abstraction with one caller (a helper, wrapper, base class, factory,
+     or a new package or module for one routine) → inline it;
+   - code the repo already has (`ses search --ws <ws> --ref mainline --
+     <patterns>`) → call the existing one;
+   - a parameter, flag or config key only ever given one value → a literal,
+     or a constant where the file keeps them;
+   - a check for a state the schema, the TDD or the only caller rules out (a
+     null check on a NOT NULL column, re-validating what an internal caller
+     already validated);
+   - an exception handler that only logs and re-raises, where neither the
+     repo's rules nor the file's convention ask for one;
+   - compatibility shims, feature flags or hooks "for later" that the TDD
+     does not ask for;
+   - comments that restate the code; logging beyond the file's convention.
+   Cite the line and say what replaces it: nothing, a literal, or the
+   existing routine at `<file>:<line>`. What the repo's rules or the file's
+   conventions require is never an Economy finding. Nor is a construct the
+   TDD itself specifies: that is cut at /grill, not in the code.
+5. **Repo rules**: against the rules files
    `ses repo-rules <repo> <file>` lists for the
    repo the reviewed file belongs to — its AGENTS.md and the files it links
    to, a nested AGENTS.md nearest the file winning (repo roots are recorded
@@ -63,7 +85,7 @@ findings; never edit.
    existing identifier by its existing name is never a finding.
    Pre-existing violations in untouched lines are not findings — list the
    ones you notice under PRE-EXISTING.
-5. **Tests/evidence**: does the captured evidence actually assert the behaviour
+6. **Tests/evidence**: does the captured evidence actually assert the behaviour
    (not just "ran without error")? Any changed logic without a covering test?
    Where does each expected value come from (the evidence Result table's
    `Expected from`)? An expectation computed by the logic under test — the
@@ -86,7 +108,7 @@ A breach of the standard that governs the file — a repo rule in a new
 file, the file's own convention in an existing one — is SEV-2 at least,
 citing it (`<rules file>:<line>`, or the lines that set the convention); it
 blocks APPROVE. Only a framework `standards/` default nothing else states
-is SEV-3.
+is SEV-3. An Economy finding is SEV-2: it is fixed, or the user waives it.
 APPROVE only with zero SEV-1/SEV-2. Every finding needs file:line and a reason
 grounded in the actual code — no generic advice. If you're unsure a finding is
 real, say so and rate it SEV-2 at most.

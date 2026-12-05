@@ -7,7 +7,7 @@
 ## Structure
 
 - Shebang `#!/bin/ksh` (or the repo's interpreter path); header block: purpose,
-  usage line, parameters, exit codes, change history.
+  usage line, parameters, exit codes. No change history: git keeps it.
 - Functions for any logic used twice or longer than a screen; `main`-style
   bottom section calling them.
 - Configuration (paths, thresholds) at the top or sourced from the repo's env

@@ -15,8 +15,9 @@ Run before marking the implement stage done.
 - [ ] code-reviewer ran on every changed repo's branch (via `ses review-diff`, every review file read), each report is kept, findings were resolved or consciously waived, and `ses review require <ws> code-reviewer <repo>` passes for every changed repo
 - [ ] New files follow the repo's rules strictly (its AGENTS.md and linked files per `ses repo-rules` / standards defaults: naming, error handling, logging), whatever existing files do
 - [ ] Changes to existing files — new procedures, functions, classes or methods included — follow that file's own conventions; the rules only fill what it doesn't show
+- [ ] Each step's diff was trimmed before verifying: every added function, parameter, branch, handler and log line traces to a TDD § or T#, or the governing standard requires it (the code-reviewer's Economy list); deletions are in the step's Rules check
 - [ ] Each step's evidence has its Rules check (new vs existing files); rule breaches carried by a file's convention, existing names that break a rule, and the reviewer's PRE-EXISTING list are in PARKED.md
-- [ ] No standards finding was waived without the user
+- [ ] No standards or Economy finding was waived without the user
 - [ ] Commits exist only in repos the scope contract lists as changing; each step's commit is in exactly one repo
 - [ ] No secrets, connect strings, or environment-specific paths hardcoded
 - [ ] New assumptions made while coding are in ASSUMPTIONS.md (not just in commit messages or memory)

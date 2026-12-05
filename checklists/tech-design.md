@@ -15,7 +15,8 @@ Run before presenting the TDD for approval.
 - [ ] As-is and to-be flow diagrams present and consistent with the research call graph
 - [ ] Verification-approach table covers every acceptance criterion (an untestable criterion blocks approval); operational impact stated line by line, "none" explicit
 - [ ] Non-functional section addresses performance, security, operability — or states why not applicable
-- [ ] At least one alternative was considered and its rejection justified
+- [ ] At least one alternative was considered and its rejection justified; §10 weighs the simplest option that meets every S# and A#, and names the S#, A# or §9 target it fails — or says it is the chosen design
+- [ ] Nothing in §4–§5 serves no S#, A#, FR# or TS#: no parameter or config entry for a value that never varies, no abstraction with one user, no extension point for a later task
 - [ ] doc-fact-checker ran on the whole TDD once, each report is kept the moment it returned (`ses review record --doc`), every later check re-checked only what `ses review changed` listed — once per gate, with revisions batched into one re-check before approval was recorded — its findings were resolved, and `ses review require <ws> doc-fact-checker tdd` passes after the last revision; a self-pass is named to the user
 - [ ] Open questions from research are resolved or explicitly carried as risks
 - [ ] ASSUMPTIONS.md reviewed — open entries presented for ratification; design-shaping ones promoted into the TDD (decision-protocol §4)

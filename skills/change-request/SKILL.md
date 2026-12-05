@@ -113,18 +113,25 @@ On approval: `ses status set <ws> mini-contract=approved --note "by <who>"`.
    diff, test and commit happens there. Only the repo the mini contract
    names is touched — a caller found in another repo is reported, not
    quietly fixed. A second repo exits 3: that is the escalation rule (§1).
-2. Surgical diff only. Anything else you itch to fix → PARKED.md.
+2. Surgical diff only. Anything else you itch to fix → PARKED.md. Write
+   the least code the Change bullets need: call what the repo already has
+   before writing anything new.
 3. Follow the rules of the repo the file lives in (`ses repo-rules <repo>
    <file>` — not necessarily `<work-repo>`'s), split as
    `<root>/core/repo-resolution.md` sets out: a new file follows the rules
    strictly; any change to an existing file — a new procedure or function
    included — follows that file's own conventions, the rules filling what
    it doesn't show, then the standards defaults.
-4. **Rules check**: read the diff (`git -C <wt> diff HEAD -- <files>`; a
-   new file whole) and check every new or renamed identifier and every
-   added or changed line against the standard that governs it — the rules
-   files for a new file, the file's own conventions for an existing one.
-   Fix each violation before §4. A rule breach the file's convention
+4. **Trim and rules check**: read the diff (`git -C <wt> diff HEAD --
+   <files>`; a new file whole). Trim first: each function, parameter,
+   branch, exception handler and log line the diff adds names the Change
+   bullet or A# that needs it, or the standard that requires it (the
+   Economy list in
+   `<root>/com.github.copilot/agents/code-reviewer.agent.md` is the
+   worksheet); delete what has none. Then check every new or renamed
+   identifier and every added or changed line against the standard that
+   governs it — the rules files for a new file, the file's own conventions
+   for an existing one. Fix each violation before §4. A rule breach the file's convention
    carries into the change, or an existing name that breaks a rule, stays
    as it is: one PARKED.md line.
    The result goes into the evidence's Rules check section (§4).
