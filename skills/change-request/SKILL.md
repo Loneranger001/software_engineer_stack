@@ -113,18 +113,25 @@ On approval: `ses status set <ws> mini-contract=approved --note "by <who>"`.
    diff, test and commit happens there. Only the repo the mini contract
    names is touched — a caller found in another repo is reported, not
    quietly fixed. A second repo exits 3: that is the escalation rule (§1).
-2. Surgical diff only. Anything else you itch to fix → PARKED.md.
+2. Surgical diff only. Anything else you itch to fix → PARKED.md. Write
+   the least code the Change bullets need: call what the repo already has
+   before writing anything new.
 3. Follow the rules of the repo the file lives in (`ses repo-rules <repo>
    <file>` — not necessarily `<work-repo>`'s), split as
    `<root>/core/repo-resolution.md` sets out: a new file follows the rules
    strictly; any change to an existing file — a new procedure or function
    included — follows that file's own conventions, the rules filling what
    it doesn't show, then the standards defaults.
-4. **Rules check**: read the diff (`git -C <wt> diff HEAD -- <files>`; a
-   new file whole) and check every new or renamed identifier and every
-   added or changed line against the standard that governs it — the rules
-   files for a new file, the file's own conventions for an existing one.
-   Fix each violation before §4. A rule breach the file's convention
+4. **Trim and rules check**: read the diff (`git -C <wt> diff HEAD --
+   <files>`; a new file whole). Trim first: each function, parameter,
+   branch, exception handler and log line the diff adds names the Change
+   bullet or A# that needs it, or the standard that requires it (the
+   Economy list in
+   `<root>/com.github.copilot/agents/code-reviewer.agent.md` is the
+   worksheet); delete what has none. Then check every new or renamed
+   identifier and every added or changed line against the standard that
+   governs it — the rules files for a new file, the file's own conventions
+   for an existing one. Fix each violation before §4. A rule breach the file's convention
    carries into the change, or an existing name that breaks a rule, stays
    as it is: one PARKED.md line.
    The result goes into the evidence's Rules check section (§4).
@@ -147,10 +154,6 @@ On approval: `ses status set <ws> mini-contract=approved --note "by <who>"`.
    per acceptance criterion it proves (A1…An): PASS, FAIL, PARTIAL or
    NOT-RUN, the mode it ran in, and `Expected from` — where the expected
    value came from (hand-derived, spec, fixture; never the code under test).
-   Each A# also gets its Test cases row and its captured data
-   (`cr-A<n>-<what>`, `--ext csv` for rows) for the unit-test workbook
-   (`<root>/skills/unit-test-results/SKILL.md` §1); `ses ut-workbook <ws>
-   --check` must exit 0 before the commits below hash the evidence.
 4. All PASS → commit, one commit per logical unit referencing the task id:
    - take each subject from `ses checkpoint subject <ws> <repo-name> <N> "<desc>"`
      (as /implement §1 step 4: the repo's own `commit-msg` hook decides; exit 3 =
@@ -184,10 +187,7 @@ A change request delivers itself — /deliver is the full pipeline's stage.
    trimmed): change, deploy step, rollback step, evidence table — written
    to `<root>/standards/writing.md`; `ses prose-lint <ws>/release-notes.md`
    must pass.
-4. Build the unit-test workbook: `ses ut-workbook <ws>` (`--ods` when the
-   user wants ODS) → `deliverables/<task-id>-unit-test-results.xlsx`;
-   exit 3 is handled as `<root>/skills/unit-test-results/SKILL.md` §2 says.
-5. Push the branch (`git -C <wt> push -u origin <branch>`); then
+4. Push the branch (`git -C <wt> push -u origin <branch>`); then
    `ses worktree remove <ws> <repo-name>` (the branch stays; a review fix
    later re-adds the worktree). Report to the user;
    `ses status set <ws> deliver=done`; offer /retro (a one-lesson retro is

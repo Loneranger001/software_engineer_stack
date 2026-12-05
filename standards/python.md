@@ -11,7 +11,9 @@
   present — run THEIR tools, don't impose new ones.
 - Type hints on public function signatures in code that already uses them;
   don't retrofit hints into an unhinted codebase as a side effect.
-- Docstrings on public functions/modules: purpose, params, raises.
+- Docstrings on public functions/modules with what the name and signature
+  don't say: side effects, exceptions raised, units. Never a restatement of
+  the signature.
 - No mutable default arguments; context managers for files/connections.
 
 ## Errors & logging

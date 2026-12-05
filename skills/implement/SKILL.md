@@ -115,8 +115,19 @@ For each impl-doc step N, in order:
    follows that file's own conventions, the rules filling only what it
    doesn't show. Existing identifiers you call keep their names. Touch only the files the step
    names — if the step turns out to need another file, update the impl-doc row
-   first (append a note, don't rewrite history).
-2. **Rules check**, before verifying: read the step's diff
+   first (append a note, don't rewrite history). Write the least code that
+   meets the step's TDD § and passes its Verify: call what the repo already
+   has before writing anything new (`ses search --ws <ws> --ref mainline --
+   <patterns>`), and add no parameter, abstraction, check or handler that
+   neither the TDD nor the governing standard asks for.
+2. **Trim**, before the rules check: for each function, procedure,
+   parameter, branch, exception handler, config key and log line the step's
+   diff adds, name the TDD § or T# that needs it — the Economy list in
+   `<root>/com.github.copilot/agents/code-reviewer.agent.md` is the
+   worksheet. Delete what has none. What the governing standard requires
+   stays. The deletions go into the Rules check section of the step's
+   evidence file (written in 4).
+3. **Rules check**, before verifying: read the step's diff
    (`git -C <wt> diff HEAD -- <files>`; a new file whole). A new file:
    against rules-checklist.md. An existing file: against its own
    conventions, and rules-checklist.md for what it doesn't show. Check
@@ -125,19 +136,19 @@ For each impl-doc step N, in order:
    violation now. A rule breach the file's convention carries into your
    change, or an existing identifier that breaks a rule, stays as it is:
    one PARKED.md line (file or name, rule). The result goes into the Rules check section of the step's
-   evidence file (written in 3).
-3. **Verify** using the step's Verify column — invoke the /verify-code
+   evidence file (written in 4).
+4. **Verify** using the step's Verify column — invoke the /verify-code
    recipes for each changed file (live mode via `$SES_DB_CONN`/`$SES_KSH_HOST`/
    `$SES_PY` when reachable; static fallback otherwise, recorded as such).
    Run each command through `ses capture`, with log names starting
    `step<N>-`, and write `evidence/step<N>-<desc>.txt` from its summary using
    `<root>/templates/test-evidence.md`; the full output stays
    in `evidence/raw/`.
-4. **On failure**: fix, rules-check the lines the fix changed, and
+5. **On failure**: fix, then trim and rules-check the lines the fix changed, and
    re-verify. If the fix invalidates the design, STOP —
    report to the user, propose a TDD/impl-doc amendment, get approval before
    continuing. Never quietly diverge from the approved documents.
-5. **Checkpoint commit**: stage the step's own files by name
+6. **Checkpoint commit**: stage the step's own files by name
    (`git -C <wt> add <files>` — never `git add -A` or `git add .`, which
    would sweep in `work/` when it sits inside the repo), then `git commit`
    the step **in the step's worktree** with the subject
@@ -196,16 +207,6 @@ independent expectation is NO-ORACLE. Every TDD §7 row (A#, TS#, G#) must reach
 its T#: `ses coverage <ws>` walks row → T# → recorded result and is the
 judge — a T# that could not run is NOT-RUN, never left out.
 
-Each T# also gets its Test cases row and its captured data, for the
-unit-test workbook (`<root>/skills/unit-test-results/SKILL.md` §1): the data
-it read and produced captured into `evidence/raw/tests-<date>-T<n>-<what>`
-(`ses capture … --ext csv`, or SQL*Plus output with its headings), its
-description, test data, expected and actual result written as values, and
-the fields that prove it named in Check — the workbook shows the rows in
-cells and colours each checked value. Before the commit below,
-`ses ut-workbook <ws> --check` must exit 0 — afterwards the evidence is
-hashed and a gap can only be closed by a re-run.
-
 - A failure loops back: fix it in the step whose files it touches,
   re-verify (log names starting `step<N>-fix-`), and commit it as
   `step <N>: fix <what>` (subject from `ses checkpoint subject`) with its own evidence and trailer. Then
@@ -215,7 +216,7 @@ hashed and a gap can only be closed by a re-run.
   on `<work-repo>`'s task branch (else the first changed repo's),
   `git commit --allow-empty -m "<subject>" -m "<trailer>"`, the subject from
   `ses checkpoint subject <ws> <repo-name> tests "test plan <date>"` and the trailer from `ses checkpoint trailer <ws>
-  evidence/tests-<date>.txt <its raw logs and captured files>` — then run `ses coverage <ws>`
+  evidence/tests-<date>.txt <its raw logs>` — then run `ses coverage <ws>`
   (a result counts only once its evidence hash is committed).
 
 ## 4. Review gate
@@ -231,7 +232,7 @@ hashed and a gap can only be closed by a re-run.
    and trailer, as in §3 —
    or record a conscious waiver (with the user for anything non-trivial).
    A standards finding (a repo rule in a new file, the file's convention in
-   an existing one) is fixed, or waived by the user only; the reviewer's
+   an existing one) or an Economy finding is fixed, or waived by the user only; the reviewer's
    PRE-EXISTING list goes to PARKED.md. Review again after the fixes;
    `ses review require <ws> code-reviewer <repo-name>` must pass for every
    changed repo (a user waiver of a finding is recorded in the next report,

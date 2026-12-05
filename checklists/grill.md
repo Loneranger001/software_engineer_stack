@@ -7,6 +7,9 @@ Run before marking the grill stage done.
 - [ ] Every `gap-fixed` scenario had one defensible behaviour, traces to an S#/A# (change request: a mini-contract Change bullet), and passes decision-protocol §2 — a choice between behaviours went to the user instead
 - [ ] Every `gap-fixed` scenario was actually edited into the TDD (design section, plus a §7 `G#` row when testable) or, for a change request, into analysis.md (plus an acceptance criterion A# tagged `(grill #n)`), not just logged
 - [ ] Every `out-of-scope` verdict cites the contract exclusion it relies on
+- [ ] Every `covered` verdict that rests on a loud failure cites the code that stops with nothing half-committed and lets a rerun recover; no handling was designed beyond what the contract or a repo rule asks
+- [ ] Subtraction pass done: every element TDD §4–§5 adds (change request: analysis.md's change) is in the Subtraction table; `keep` rows cite what needs them; `cut` rows were removed from the TDD and are in the change list; subtraction `ask-user` rows were answered with the user, and none cut anything that changes data or an external contract without the user
+- [ ] Every `gap-fixed` edit is the smallest that closes its scenario — nothing the subtraction pass would cut
 - [ ] Zero `ask-user` items remain unanswered — each is answered (landed in the TDD or analysis.md) or explicitly deferred by the user (verbatim in the grill log and PARKED.md; a plain-words risk row in TDD §11, or the mini contract's Risks)
 - [ ] Answers that changed an approved FDD's business rules or exceptions went through an FDD amendment and re-approval first
 - [ ] Terminology challenges resolved by the user, never by assumption; load-bearing resolutions recorded in the TDD
