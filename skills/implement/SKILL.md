@@ -117,18 +117,14 @@ For each impl-doc step N, in order:
    names — if the step turns out to need another file, update the impl-doc row
    first (append a note, don't rewrite history). Write the least code that
    meets the step's TDD § and passes its Verify: call what the repo already
-   has before writing anything new (`ses search --ws <ws> --ref mainline --
-   <patterns>`), and add no parameter, abstraction, check or handler that
-   neither the TDD nor the governing standard asks for.
-2. **Trim**, before the rules check: for each function, procedure,
-   parameter, branch, exception handler, config key and log line the step's
-   diff adds, name the TDD § or T# that needs it — the Economy list in
-   `<root>/com.github.copilot/agents/code-reviewer.agent.md` is the
-   worksheet. Delete what has none. What the governing standard requires
-   stays. The deletions go into the Rules check section of the step's
-   evidence file (written in 4).
-3. **Rules check**, before verifying: read the step's diff
-   (`git -C <wt> diff HEAD -- <files>`; a new file whole). A new file:
+   has before writing anything new (`ses search --repos <wt> -- <patterns>`),
+   and add nothing step 2 would cut.
+2. **Trim**: read the step's diff (`git -C <wt> diff HEAD -- <files>`; a
+   new file whole) and apply item 5, Economy, of
+   `<root>/com.github.copilot/agents/code-reviewer.agent.md` to it: delete
+   what it flags, keep what it keeps. The deletions go into the Rules check
+   section of the step's evidence file (written in 4).
+3. **Rules check**, before verifying, on the trimmed diff. A new file:
    against rules-checklist.md. An existing file: against its own
    conventions, and rules-checklist.md for what it doesn't show. Check
    every new or renamed identifier against the naming standard that governs
@@ -207,8 +203,9 @@ independent expectation is NO-ORACLE. Every TDD §7 row (A#, TS#, G#) must reach
 its T#: `ses coverage <ws>` walks row → T# → recorded result and is the
 judge — a T# that could not run is NOT-RUN, never left out.
 
-- A failure loops back: fix it in the step whose files it touches,
-  re-verify (log names starting `step<N>-fix-`), and commit it as
+- A failure loops back: fix it in the step whose files it touches, trim
+  and rules-check the lines the fix changed (§2 steps 2-3), re-verify (log
+  names starting `step<N>-fix-`), and commit it as
   `step <N>: fix <what>` (subject from `ses checkpoint subject`) with its own evidence and trailer. Then
   re-run the affected T#s under a new `tests-<date>-` name and record that
   re-run in its own `tests:` commit, as below — the latest result per T# wins.

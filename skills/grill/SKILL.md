@@ -87,11 +87,14 @@ code or dev DB can answer it, check it, don't reason about it — run queries
 through `ses capture <ws>/evidence grill-<n> -- …` so the cited evidence can
 be re-run. Verdicts:
 
-- `covered` — the design handles it; cite where. Existing behaviour counts:
-  a failure that stops loudly (an error raised, a non-zero exit) with
-  nothing half-committed, and that a rerun recovers from, is covered with
-  no new design — cite the code that does it. Design more only when the
-  contract or a repo rule asks for more.
+- `covered` — the design handles it; cite where. A failure that stops
+  loudly (an error raised, a non-zero exit) with nothing half-committed,
+  and that a rerun recovers from, is covered with no new design — cite the
+  code that does it — when it stops only the failing item, or when the
+  contract, an approved FDD (BR#, EX#) or a repo rule accepts stopping the
+  whole run. When none of them decides between stopping the run and
+  skipping the item, that is a choice between behaviours: `ask-user`, with
+  "fail loudly" as the proposed default.
 - `gap-fixed` — only when ALL hold: exactly one defensible behaviour (a repo
   convention or an outright defect — cite it); the fix traces to an existing
   S#/A#; and it passes decision-protocol §2 (reversible, no data-changing or
@@ -113,12 +116,14 @@ missed, a claim that proves wrong) gets its stage in the log's "Upstream
 miss" column — /retro turns those into lessons.
 
 Then the **subtraction pass**, over TDD §4 and §5 after the scenarios
-(their `gap-fixed` edits included). List every element the design adds:
-an object, column, parameter, config entry, abstraction (a package, class
-or module for one routine, a wrapper, a generic layer), extension point, or
-retry or validation mechanism. Log each in the grill log's Subtraction
-table, numbered on from the scenarios, with what needs it — an S#, A#, FR#, TS# or G#, a repo rule or
-convention, or a framework rule (a data change's migration and rollback):
+(their `gap-fixed` edits included). List what the design adds: one row per
+object it adds or changes (a new table with its columns is one row), and
+one per parameter, config entry, abstraction (a package, class or module
+for one routine, a wrapper, a generic layer), extension point, or retry or
+validation mechanism. Log each in the grill log's Subtraction table,
+numbered on from the scenarios, with what needs it — an S#, A#, FR#, TS#
+or G#, an approved FDD's BR# or EX#, a repo rule or convention, or a
+framework rule (a data change's migration and rollback):
 
 - `keep` — cite what needs it.
 - `cut` — nothing needs it, and removing it changes no data and no
@@ -127,10 +132,14 @@ convention, or a framework rule (a data change's migration and rollback):
   like any other edit (§3 step 3).
 - `ask-user` — something might need it, but nothing in the TDD says so (a
   later use, an operational preference). Asked in phase 2 with "cut" as the
-  proposed default.
+  proposed default. The answer makes it `kept` or `cut`; a user who will
+  not decide keeps the design as it is (`kept`, their words in the Note).
 
-A §10 alternative that meets every S# and A# with less is `ask-user`: the
-user chooses between the two designs.
+A §10 alternative that meets every S#, A# and §9 target with less is
+`ask-user`: the user chooses between the two designs. If they choose the
+alternative, stop the grill and amend the TDD through /tech-design ("Changes
+after approval" once it is approved); then verdict again every scenario
+whose answer cites a changed section.
 
 Also collect **terminology challenges**: any term the brief/TDD uses that has
 two defensible readings ("balance: ledger or available?"). Consult
@@ -191,7 +200,8 @@ the user until it is EMPTY:
    approval covers both documents. An edit the user rejects is reverted and
    its row goes back to `ask-user` — it is never fact-checked. No TDD
    edits, or an unapproved TDD, needs no re-approval: go to step 4.
-4. If the grill edited the TDD (`gap-fixed`, user answers), fact-check the
+4. If the grill edited the TDD (`gap-fixed`, Subtraction cuts, user
+   answers), fact-check the
    edits that stand, once, after the user's decisions: run the procedure in
    `<root>/com.github.copilot/agents/doc-fact-checker.agent.md` on tdd.md,
    scoped to the edited sections — delegated per `<root>/core/reviewers.md`
@@ -235,8 +245,10 @@ categories, verdicts and both phases are unchanged; these parts differ:
   into analysis.md. A testable fix or answer adds the next acceptance criterion
   A# tagged `(grill #<n>)` instead of a TDD §7 `G<n>` row. An
   `out-of-scope` verdict cites a **Not changing** bullet. The subtraction
-  pass runs over the change analysis.md proposes; each element traces to a
-  Change bullet or A#, and a cut is edited into analysis.md. An answer that
+  pass runs over the change analysis.md proposes. Each element traces to
+  what the request asks (`<ws>/brief.md`) or to a rule, never to a Change
+  bullet, which is the draft being trimmed; a cut is edited into
+  analysis.md. An answer that
   pushes the change past the escalation rule stops the grill: tell the user.
 - **Deferrals**: the user's words go verbatim into the grill log and
   PARKED.md, plus a line under a **Risks** heading in the mini contract.

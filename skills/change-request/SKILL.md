@@ -115,7 +115,7 @@ On approval: `ses status set <ws> mini-contract=approved --note "by <who>"`.
    quietly fixed. A second repo exits 3: that is the escalation rule (§1).
 2. Surgical diff only. Anything else you itch to fix → PARKED.md. Write
    the least code the Change bullets need: call what the repo already has
-   before writing anything new.
+   (`ses search --repos <wt> -- <patterns>`) before writing anything new.
 3. Follow the rules of the repo the file lives in (`ses repo-rules <repo>
    <file>` — not necessarily `<work-repo>`'s), split as
    `<root>/core/repo-resolution.md` sets out: a new file follows the rules
@@ -123,12 +123,10 @@ On approval: `ses status set <ws> mini-contract=approved --note "by <who>"`.
    included — follows that file's own conventions, the rules filling what
    it doesn't show, then the standards defaults.
 4. **Trim and rules check**: read the diff (`git -C <wt> diff HEAD --
-   <files>`; a new file whole). Trim first: each function, parameter,
-   branch, exception handler and log line the diff adds names the Change
-   bullet or A# that needs it, or the standard that requires it (the
-   Economy list in
-   `<root>/com.github.copilot/agents/code-reviewer.agent.md` is the
-   worksheet); delete what has none. Then check every new or renamed
+   <files>`; a new file whole). Trim first: apply item 5, Economy, of
+   `<root>/com.github.copilot/agents/code-reviewer.agent.md` to the diff,
+   with the Change bullets and A#s in place of TDD sections and T#s: delete
+   what it flags, keep what it keeps. Then check every new or renamed
    identifier and every added or changed line against the standard that
    governs it — the rules files for a new file, the file's own conventions
    for an existing one. Fix each violation before §4. A rule breach the file's convention

@@ -158,10 +158,10 @@ callers keep working.}
 
 ## 10. Alternatives considered
 
-<!-- Always weigh the simplest option that meets every S# and A#: the least
-     new code, objects and configuration. When it is not the chosen design,
-     its row names the S#, A# or §9 target it fails; when it is, say so in
-     one line above the table. -->
+<!-- Always weigh the simplest option: the least new code, objects and
+     configuration. When it is not the chosen design, its row names the S#,
+     A# or §9 target it misses; when it is, say so in one line above the
+     table. -->
 | Alternative | Why rejected |
 |---|---|
 

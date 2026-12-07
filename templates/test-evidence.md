@@ -24,7 +24,7 @@ Raw logs: `evidence/raw/{name}.log` (full output, opened only to diagnose)
 
 - New files — checked against the rules: {file — R#, … | none}
 - Existing files — matched to their own conventions: {file — convention followed | none}
-- Trimmed — code no TDD § or T# (change request: Change bullet or A#) needs: {file:line — what was deleted | none}
+- Trimmed — what the code-reviewer's Economy item cut: {file:line — what was deleted | none}
 - Violations fixed before verifying: {file:line — rule or convention — what changed | none}
 - Rule breaches carried by a file's convention, or existing names that break a rule: {file or name — R# | none} (→ PARKED.md)
 

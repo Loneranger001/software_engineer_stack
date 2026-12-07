@@ -40,12 +40,15 @@
 
 ## Subtraction
 
-<!-- Every element TDD §4–§5 adds (change request: the change analysis.md
-     proposes): object, column, parameter, config entry, abstraction,
-     extension point, retry or validation mechanism. Needed by: S#, A#, FR#,
-     TS#, G#, a repo rule or convention, or a framework rule — `—` when
-     nothing needs it. # continues the scenario numbering, so the change
-     list's #n names either. A cut is a TDD edit and goes in the change list. -->
+<!-- What TDD §4–§5 adds (change request: the change analysis.md proposes,
+     traced to brief.md): one row per object added or changed (a new table
+     with its columns is one row), and one per parameter, config entry,
+     abstraction, extension point, retry or validation mechanism. Needed
+     by: S#, A#, FR#, TS#, G#, an approved FDD's BR# or EX#, a repo rule or
+     convention, or a framework rule — `—` when nothing needs it. # continues
+     the scenario numbering, so the change list's #n names either. A cut is
+     a TDD edit and goes in the change list; a user who will not decide an
+     ask-user row keeps it (kept, their words in Note). -->
 | # | TDD § | Element | Needed by | Verdict | Note |
 |---|---|---|---|---|---|
 | {9} | {§4.1} | {PKG_ORDER_EDI.send p_retry_count, default 3} | {—} | {cut} | {only caller passes 3; the scheduler reruns a failed job} |

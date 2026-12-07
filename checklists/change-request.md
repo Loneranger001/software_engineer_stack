@@ -6,7 +6,7 @@ Run before delivering a fast-path change.
 - [ ] Every repo in the analysis scope was searched, including those with no hits (recorded as "searched, no references found") — not just the repo being changed
 - [ ] Change lands in a single repo; if it spans repos, the escalation rule was applied and the user decided
 - [ ] Mini scope contract (in/out/acceptance) was approved by the user before any code change
-- [ ] Change is as small as the request allows — no opportunistic refactoring (that goes to PARKED.md), and nothing the code-reviewer's Economy list would cut: every added function, parameter, branch, handler and log line traces to a Change bullet or A#, or its standard requires it
+- [ ] Change is as small as the request allows — no opportunistic refactoring (that goes to PARKED.md), and nothing the code-reviewer's Economy item (item 5) would cut, with the Change bullets and A#s in place of TDD sections and T#s
 - [ ] /verify-code ran on every changed file; live verification where reachable
 - [ ] Regression check covers the impacted callers found in the analysis, not just the changed object
 - [ ] Analysis read each repo's own mainline (`ses search --ref mainline`), never a repo's checkout; the change was made in its own worktree (`ses worktree add`)

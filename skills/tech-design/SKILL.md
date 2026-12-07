@@ -60,9 +60,9 @@ below).
 1. Copy `<root>/templates/tdd.md` → `<ws>/tdd.md`.
 2. Choose the implementation option (from research §Options) and justify it in
    §10 Alternatives; if you deviate from the research recommendation, say why.
-   §10 always weighs the simplest option that meets every S# and A# — the
-   least new code, objects and configuration. When it is not the chosen
-   design, its row names the S#, A# or §9 target it fails.
+   §10 always weighs the simplest option — the least new code, objects and
+   configuration. When it is not the chosen design, its row names the S#,
+   A# or §9 target it misses.
 3. Fill §2 traceability FIRST: every in-scope item → the design section that
    will satisfy it. If an item has no natural home, the design is incomplete.
 4. Design each component against the rules of the repo it lands in
@@ -89,10 +89,11 @@ below).
 - Design NOTHING that maps to an exclusion or to no scope item. If the design
   genuinely needs something the contract excludes, stop and ask the user for a
   scope-contract version bump — do not design around the contract.
-- Within an in-scope item, design only what it needs: no parameter or
-  config entry for a value that never varies, no abstraction with one user,
-  no extension point for a later task, no handling for a failure that
-  already stops loudly and reruns cleanly. /grill's subtraction pass cuts
+- Within an in-scope item, design only what something needs: an S#, A#,
+  FR#, TS#, an approved FDD's BR# or EX#, a repo rule or convention, or a
+  framework rule (a data change's migration and rollback). So no parameter
+  or config entry for a value that never varies, no abstraction with one
+  user, no extension point for a later task. /grill's subtraction pass cuts
   what this lets through.
 
 ### Writing
