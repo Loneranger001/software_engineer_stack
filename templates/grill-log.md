@@ -41,7 +41,7 @@
 ## Subtraction
 
 <!-- What TDD §4–§5 adds (change request: the change analysis.md proposes,
-     traced to brief.md): one row per object added or changed (a new table
+     traced to brief.md or a `(grill #n)` A#): one row per object added or changed (a new table
      with its columns is one row), and one per parameter, config entry,
      abstraction, extension point, retry or validation mechanism. Needed
      by: S#, A#, FR#, TS#, G#, an approved FDD's BR# or EX#, a repo rule or

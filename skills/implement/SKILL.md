@@ -121,8 +121,8 @@ For each impl-doc step N, in order:
    and add nothing step 2 would cut.
 2. **Trim**: read the step's diff (`git -C <wt> diff HEAD -- <files>`; a
    new file whole) and apply item 5, Economy, of
-   `<root>/com.github.copilot/agents/code-reviewer.agent.md` to it: delete
-   what it flags, keep what it keeps. The deletions go into the Rules check
+   `<root>/com.github.copilot/agents/code-reviewer.agent.md` to it: remove
+   or replace what it flags, keep what it keeps. The deletions go into the Rules check
    section of the step's evidence file (written in 4).
 3. **Rules check**, before verifying, on the trimmed diff. A new file:
    against rules-checklist.md. An existing file: against its own
@@ -229,7 +229,7 @@ judge — a T# that could not run is NOT-RUN, never left out.
    and trailer, as in §3 —
    or record a conscious waiver (with the user for anything non-trivial).
    A standards finding (a repo rule in a new file, the file's convention in
-   an existing one) or an Economy finding is fixed, or waived by the user only; the reviewer's
+   an existing one) or a SEV-2 Economy finding is fixed, or waived by the user only; the reviewer's
    PRE-EXISTING list goes to PARKED.md. Review again after the fixes;
    `ses review require <ws> code-reviewer <repo-name>` must pass for every
    changed repo (a user waiver of a finding is recorded in the next report,

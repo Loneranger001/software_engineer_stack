@@ -125,8 +125,8 @@ On approval: `ses status set <ws> mini-contract=approved --note "by <who>"`.
 4. **Trim and rules check**: read the diff (`git -C <wt> diff HEAD --
    <files>`; a new file whole). Trim first: apply item 5, Economy, of
    `<root>/com.github.copilot/agents/code-reviewer.agent.md` to the diff,
-   with the Change bullets and A#s in place of TDD sections and T#s: delete
-   what it flags, keep what it keeps. Then check every new or renamed
+   with the Change bullets and A#s in place of TDD sections and T#s: remove
+   or replace what it flags, keep what it keeps. Then check every new or renamed
    identifier and every added or changed line against the standard that
    governs it — the rules files for a new file, the file's own conventions
    for an existing one. Fix each violation before §4. A rule breach the file's convention

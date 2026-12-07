@@ -135,11 +135,14 @@ framework rule (a data change's migration and rollback):
   proposed default. The answer makes it `kept` or `cut`; a user who will
   not decide keeps the design as it is (`kept`, their words in the Note).
 
-A §10 alternative that meets every S#, A# and §9 target with less is
-`ask-user`: the user chooses between the two designs. If they choose the
-alternative, stop the grill and amend the TDD through /tech-design ("Changes
-after approval" once it is approved); then verdict again every scenario
-whose answer cites a changed section.
+A §10 alternative that misses nothing the chosen design needs (the set
+above and the §9 targets) and does it with less is `ask-user`: the user
+chooses between the two designs. If they choose the alternative, stop the
+grill and amend the TDD through /tech-design ("Changes after approval" once
+it is approved); the grill's edits so far join that amendment and its one
+approval. Then, for the amended sections, verdict again every scenario whose
+answer cites one, and redo their Subtraction rows: a re-verdict, not a skip
+on resume.
 
 Also collect **terminology challenges**: any term the brief/TDD uses that has
 two defensible readings ("balance: ledger or available?"). Consult
@@ -246,9 +249,9 @@ categories, verdicts and both phases are unchanged; these parts differ:
   A# tagged `(grill #<n>)` instead of a TDD §7 `G<n>` row. An
   `out-of-scope` verdict cites a **Not changing** bullet. The subtraction
   pass runs over the change analysis.md proposes. Each element traces to
-  what the request asks (`<ws>/brief.md`) or to a rule, never to a Change
-  bullet, which is the draft being trimmed; a cut is edited into
-  analysis.md. An answer that
+  what the request asks (`<ws>/brief.md`), an A# tagged `(grill #<n>)`, or a
+  rule — never to a Change bullet, which is the draft being trimmed; a cut
+  is edited into analysis.md. An answer that
   pushes the change past the escalation rule stops the grill: tell the user.
 - **Deferrals**: the user's words go verbatim into the grill log and
   PARKED.md, plus a line under a **Risks** heading in the mini contract.

@@ -158,10 +158,11 @@ callers keep working.}
 
 ## 10. Alternatives considered
 
-<!-- Always weigh the simplest option: the least new code, objects and
-     configuration. When it is not the chosen design, its row names the S#,
-     A# or §9 target it misses; when it is, say so in one line above the
-     table. -->
+<!-- Always weigh the simplest option that meets the scope: the least new
+     code, objects and configuration. When it is not the chosen design, its
+     row names what it misses (an A#, FR#, TS#, an approved FDD's BR# or
+     EX#, a §9 target, or a repo or framework rule); when it is, say so in
+     one line above the table. -->
 | Alternative | Why rejected |
 |---|---|
 

@@ -23,8 +23,8 @@ findings; never edit.
   all is a finding.)
 - Task workspace path (the handoff summaries of scope-contract.md and
   tdd.md for intent — `ses handoff show <doc>`; the impl-doc §2 rows for
-  the repo under review, the TDD sections they cite and the §3 T#s they
-  verify;
+  the repo under review and the TDD sections they cite; the §3 test-plan
+  rows for that repo;
   evidence/ for what verification already ran — read the summary files;
   open `evidence/raw/` logs only to check a specific claim)
 
@@ -65,8 +65,8 @@ findings; never edit.
    Pre-existing violations in untouched lines are not findings — list the
    ones you notice under PRE-EXISTING.
 5. **Economy**: the diff does what its step needs and nothing more. Ask
-   what breaks if a line is deleted, or a unit inlined. It stays when the
-   answer is one of these:
+   what breaks if a line is deleted, a unit inlined, or code replaced by a
+   literal or an existing routine. It stays when the answer is one of these:
    - a TDD section or a T# (impl-doc §3);
    - handling for a state item 1 shows can occur (a null, an empty set,
      zero rows updated);
@@ -74,7 +74,8 @@ findings; never edit.
    - a test a T# runs;
    - the standard that governs its file, as item 4 classifies it: a new
      file's rules, then comparable files' style, then `<root>/standards/`;
-     an existing file's conventions.
+     an existing file's conventions, then the rules for what it doesn't
+     show, then `<root>/standards/`.
    Code with none of these answers is SEV-2 when it is one of the following;
    say what replaces it (nothing, a literal, or the existing routine at
    `<file>:<line>`):
@@ -116,7 +117,8 @@ A breach of the standard that governs the file — a repo rule in a new
 file, the file's own convention in an existing one — is SEV-2 at least,
 citing it (`<rules file>:<line>`, or the lines that set the convention); it
 blocks APPROVE. Only a framework `standards/` default nothing else states
-is SEV-3. An Economy finding is SEV-2: it is fixed, or the user waives it.
+is SEV-3. An Economy finding in a listed category is SEV-2: it is fixed, or
+the user waives it; other Economy findings are SEV-3.
 APPROVE only with zero SEV-1/SEV-2. Every finding needs file:line and a reason
 grounded in the actual code — no generic advice. If you're unsure a finding is
 real, say so and rate it SEV-2 at most.
