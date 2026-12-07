@@ -63,7 +63,7 @@ below).
    §10 always weighs the simplest option that meets the scope — the least
    new code, objects and configuration. When it is not the chosen design,
    its row names what it misses: an A#, FR#, TS#, an approved FDD's BR# or
-   EX#, a §9 target, or a repo or framework rule.
+   EX#, a §9 target, a repo rule or convention, or a framework rule.
 3. Fill §2 traceability FIRST: every in-scope item → the design section that
    will satisfy it. If an item has no natural home, the design is incomplete.
 4. Design each component against the rules of the repo it lands in

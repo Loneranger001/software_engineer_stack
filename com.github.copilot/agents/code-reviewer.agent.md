@@ -23,8 +23,8 @@ findings; never edit.
   all is a finding.)
 - Task workspace path (the handoff summaries of scope-contract.md and
   tdd.md for intent — `ses handoff show <doc>`; the impl-doc §2 rows for
-  the repo under review and the TDD sections they cite; the §3 test-plan
-  rows for that repo;
+  the repo under review and the TDD sections they cite; the whole §3 test
+  plan;
   evidence/ for what verification already ran — read the summary files;
   open `evidence/raw/` logs only to check a specific claim)
 

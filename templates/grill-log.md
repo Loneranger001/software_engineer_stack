@@ -68,4 +68,4 @@
 
 ## Close
 
-{grill done on {tdd.md | analysis.md}: {n} scenarios, {m} answered by user, {k} deferred}
+{grill done on {tdd.md | analysis.md}: {n} scenarios, {m} answered by user, {k} deferred | stopped {date}: user chose §10 {alternative}}

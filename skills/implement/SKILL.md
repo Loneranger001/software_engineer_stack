@@ -122,8 +122,9 @@ For each impl-doc step N, in order:
 2. **Trim**: read the step's diff (`git -C <wt> diff HEAD -- <files>`; a
    new file whole) and apply item 5, Economy, of
    `<root>/com.github.copilot/agents/code-reviewer.agent.md` to it: remove
-   or replace what it flags, keep what it keeps. The deletions go into the Rules check
-   section of the step's evidence file (written in 4).
+   or replace what it flags, keep what it keeps. What was removed or
+   replaced, and with what, goes into the Rules check section of the step's
+   evidence file (written in 4).
 3. **Rules check**, before verifying, on the trimmed diff. A new file:
    against rules-checklist.md. An existing file: against its own
    conventions, and rules-checklist.md for what it doesn't show. Check

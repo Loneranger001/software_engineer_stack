@@ -138,11 +138,13 @@ framework rule (a data change's migration and rollback):
 A §10 alternative that misses nothing the chosen design needs (the set
 above and the §9 targets) and does it with less is `ask-user`: the user
 chooses between the two designs. If they choose the alternative, stop the
-grill and amend the TDD through /tech-design ("Changes after approval" once
-it is approved); the grill's edits so far join that amendment and its one
-approval. Then, for the amended sections, verdict again every scenario whose
-answer cites one, and redo their Subtraction rows: a re-verdict, not a skip
-on resume.
+grill: write the Close line as `stopped <date>: user chose §10 <alternative>`
+and amend the TDD through /tech-design ("Changes after approval" once it is
+approved), the grill's edits so far included in that one approval. Then run
+/grill again on the amended TDD with fresh tables: move the stopped run's
+under a `## Stopped run <date>` heading at the end of the grill log, where
+the evidence they cite stays sealable. Nothing in a stopped run is skipped
+or carried over.
 
 Also collect **terminology challenges**: any term the brief/TDD uses that has
 two defensible readings ("balance: ledger or available?"). Consult
@@ -268,5 +270,5 @@ categories, verdicts and both phases are unchanged; these parts differ:
 ## Fault tolerance
 
 grill-log.md is the resume point: scenarios already verdicted are skipped on
-re-run; an interrupted phase 2 resumes from the first `ask-user` row without
+re-run (a stopped run's, under `## Stopped run`, are not); an interrupted phase 2 resumes from the first `ask-user` row without
 an answer.

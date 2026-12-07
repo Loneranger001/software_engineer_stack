@@ -15,7 +15,7 @@ Run before presenting the TDD for approval.
 - [ ] As-is and to-be flow diagrams present and consistent with the research call graph
 - [ ] Verification-approach table covers every acceptance criterion (an untestable criterion blocks approval); operational impact stated line by line, "none" explicit
 - [ ] Non-functional section addresses performance, security, operability — or states why not applicable
-- [ ] At least one alternative was considered and its rejection justified; §10 weighs the simplest option that meets the scope and names what it misses (an A#, FR#, TS#, BR#, EX#, §9 target, or repo or framework rule) — or says it is the chosen design
+- [ ] At least one alternative was considered and its rejection justified; §10 weighs the simplest option that meets the scope and names what it misses (an A#, FR#, TS#, BR#, EX#, §9 target, repo rule or convention, or framework rule) — or says it is the chosen design
 - [ ] Everything in §4–§5 is needed by an S#, A#, FR#, TS#, an approved FDD's BR# or EX#, a repo rule or convention, or a framework rule: no parameter or config entry for a value that never varies, no abstraction with one user, no extension point for a later task
 - [ ] doc-fact-checker ran on the whole TDD once, each report is kept the moment it returned (`ses review record --doc`), every later check re-checked only what `ses review changed` listed — once per gate, with revisions batched into one re-check before approval was recorded — its findings were resolved, and `ses review require <ws> doc-fact-checker tdd` passes after the last revision; a self-pass is named to the user
 - [ ] Open questions from research are resolved or explicitly carried as risks
