@@ -11,7 +11,8 @@ argument-hint: "[task-id] [--check] [--ods]"
 > (`<skill-dir>` = this file's folder) to one absolute command and reuse it.
 > If neither runs, stop and ask — never guess a path. Read each
 > `<root>/core/…` file this skill cites before acting on it, and re-read this
-> file after a context compaction or in a new session.
+> file after a context compaction or in a new session. The workspace and git
+> are the record, not the conversation: check them before redoing a step.
 
 `<ws>/deliverables/<task-id>-unit-test-results.xlsx`: a **Summary** row per
 test case (T# in a full task, A# in a change request) linked to a **TC<n>**

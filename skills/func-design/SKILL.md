@@ -11,7 +11,8 @@ argument-hint: "<task-id> | brief <path> | as-built <component> | change <repo> 
 > (`<skill-dir>` = this file's folder) to one absolute command and reuse it.
 > If neither runs, stop and ask — never guess a path. Read each
 > `<root>/core/…` file this skill cites before acting on it, and re-read this
-> file after a context compaction or in a new session.
+> file after a context compaction or in a new session. The workspace and git
+> are the record, not the conversation: check them before redoing a step.
 
 Produce `<ws>/fdd.md` and get it approved. The FDD says WHAT the solution
 does, in the stakeholders' language; the TDD says HOW. It is optional in

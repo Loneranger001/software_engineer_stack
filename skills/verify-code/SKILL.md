@@ -11,7 +11,8 @@ argument-hint: <file(s) or directory to verify> [--task <task-id>]
 > (`<skill-dir>` = this file's folder) to one absolute command and reuse it.
 > If neither runs, stop and ask — never guess a path. Read each
 > `<root>/core/…` file this skill cites before acting on it, and re-read this
-> file after a context compaction or in a new session.
+> file after a context compaction or in a new session. The workspace and git
+> are the record, not the conversation: check them before redoing a step.
 
 Live mode proves the code works; static fallback proves it parses and
 conforms. Every run writes evidence (`<root>/templates/test-evidence.md`)

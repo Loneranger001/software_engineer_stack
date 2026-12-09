@@ -40,9 +40,9 @@ class CopilotPluginTest(unittest.TestCase):
             self.assertFalse(path.is_symlink(), f"{path} must be a real file")
             text = path.read_text()
             self.assertRegex(text, rf"\A---\nname: {name}\ndescription: .+\n")
-            # Copilot maps Read→read, Grep/Glob→search, Bash→execute: read-only, no edit tool
-            tools = {t.strip() for t in re.search(r"^tools: (.*)$", text, re.M).group(1).split(",")}
-            self.assertEqual(tools, {"Read", "Grep", "Glob", "Bash"}, path)
+            # Copilot's own tool aliases (not Claude-style names): read-only, no edit tool
+            tools = re.findall(r"'([^']+)'", re.search(r"^tools: \[(.*)\]$", text, re.M).group(1))
+            self.assertEqual(set(tools), {"read", "search", "execute"}, path)
             self.assertLessEqual(len(frontmatter(path)["description"]), 1024, path)
 
     def test_skills_have_valid_frontmatter(self):
