@@ -1,14 +1,17 @@
 ---
 name: document
-description: Produce a how-to guide, knowledge-base article, or understanding document for an existing interface or component - fully verified against the code, fact-checked, and converted to the needed formats. Use when the user asks for documentation of existing functionality.
+description: How-to, KB article or understanding document for existing functionality - verified against the code, fact-checked, converted to Word/PDF/Confluence. Use when the user asks to document something that exists.
 argument-hint: <howto|kb-article|understanding-doc> <interface/component/topic>
 ---
 
 # /document — code-verified documentation
 
 > `<root>` is what `ses root` prints. Run framework scripts as `ses <command>`;
-> without `ses` on PATH use `python3 <skill-dir>/../../bin/ses` (`<skill-dir>`
-> = this file's folder). If neither runs, stop and ask — never guess a path.
+> without `ses` on PATH, resolve `python3 <skill-dir>/../../bin/ses`
+> (`<skill-dir>` = this file's folder) to one absolute command and reuse it.
+> If neither runs, stop and ask — never guess a path. Read each
+> `<root>/core/…` file this skill cites before acting on it, and re-read this
+> file after a context compaction or in a new session.
 
 `analyze → draft → fact-check → deliver`. Document what the code DOES, not
 what anyone believes it does.

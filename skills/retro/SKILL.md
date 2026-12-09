@@ -1,14 +1,17 @@
 ---
 name: retro
-description: Close the self-improvement loop after a delivered task - capture structured lessons into the framework's knowledge base and propose concrete template/checklist/skill improvements for user approval. Use after /deliver, or anytime a notable lesson surfaces.
+description: After delivery, capture tagged lessons and propose framework edits for the user's approval. Use after /deliver, or when a notable lesson surfaces.
 argument-hint: "[task-id]"
 ---
 
 # /retro — the framework learns from the task
 
 > `<root>` is what `ses root` prints. Run framework scripts as `ses <command>`;
-> without `ses` on PATH use `python3 <skill-dir>/../../bin/ses` (`<skill-dir>`
-> = this file's folder). If neither runs, stop and ask — never guess a path.
+> without `ses` on PATH, resolve `python3 <skill-dir>/../../bin/ses`
+> (`<skill-dir>` = this file's folder) to one absolute command and reuse it.
+> If neither runs, stop and ask — never guess a path. Read each
+> `<root>/core/…` file this skill cites before acting on it, and re-read this
+> file after a context compaction or in a new session.
 
 ## 1. Gather
 

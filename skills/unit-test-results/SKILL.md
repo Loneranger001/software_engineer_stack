@@ -1,14 +1,17 @@
 ---
 name: unit-test-results
-description: Produce the consolidated unit-test results workbook (XLSX, or ODS) for a task - a Summary sheet with one row per test case (test data, expected result, actual result, data check, outcome), each linked to its own TC<n> sheet holding the test's actual data in cells, the fields to check highlighted and each checked value coloured as expected or differing - rendered from the task's hashed evidence, never typed in. Check mode runs in /implement §3 and /change-request §4 before the test evidence is committed; build mode runs in /deliver §3 and /change-request §5, or standalone for a preview.
+description: Unit-test results workbook (XLSX/ODS) rendered from a task's hashed evidence - one Summary row per test case linked to a sheet of its captured data. Check mode before the test evidence is committed; build mode at delivery.
 argument-hint: "[task-id] [--check] [--ods]"
 ---
 
 # /unit-test-results — the UT workbook, from the evidence
 
 > `<root>` is what `ses root` prints. Run framework scripts as `ses <command>`;
-> without `ses` on PATH use `python3 <skill-dir>/../../bin/ses` (`<skill-dir>`
-> = this file's folder). If neither runs, stop and ask — never guess a path.
+> without `ses` on PATH, resolve `python3 <skill-dir>/../../bin/ses`
+> (`<skill-dir>` = this file's folder) to one absolute command and reuse it.
+> If neither runs, stop and ask — never guess a path. Read each
+> `<root>/core/…` file this skill cites before acting on it, and re-read this
+> file after a context compaction or in a new session.
 
 `<ws>/deliverables/<task-id>-unit-test-results.xlsx`: a **Summary** row per
 test case (T# in a full task, A# in a change request) linked to a **TC<n>**

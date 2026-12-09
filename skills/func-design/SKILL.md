@@ -1,14 +1,17 @@
 ---
 name: func-design
-description: Produce a functional design document (FDD) - what the system does, when, and under which business rules, with each component's logic as numbered plain-language steps and data named at table/column level, but no code, SQL, pseudocode, or DDL. Works forward (a proposed change, from an approved scope contract or a brief), as-built (existing functionality), or for a change already implemented (before vs after, from the delivered diff); fact-checked against the code, linted, user-approved, and converted as written. Use when a functional design, functional specification, FDD, or business-readable description of a package, job, interface, or change is needed - including after the change was built - to discuss with non-technical stakeholders.
+description: Functional design document (FDD) - what the system does, when, and under which business rules, in plain language with no code - for a proposed change, existing behaviour (as-built), or a change already built. Use when stakeholders need a functional spec or a business-readable description of a package, job, interface or change.
 argument-hint: "<task-id> | brief <path> | as-built <component> | change <repo> <base>..<head>"
 ---
 
 # /func-design — functional design document
 
 > `<root>` is what `ses root` prints. Run framework scripts as `ses <command>`;
-> without `ses` on PATH use `python3 <skill-dir>/../../bin/ses` (`<skill-dir>`
-> = this file's folder). If neither runs, stop and ask — never guess a path.
+> without `ses` on PATH, resolve `python3 <skill-dir>/../../bin/ses`
+> (`<skill-dir>` = this file's folder) to one absolute command and reuse it.
+> If neither runs, stop and ask — never guess a path. Read each
+> `<root>/core/…` file this skill cites before acting on it, and re-read this
+> file after a context compaction or in a new session.
 
 Produce `<ws>/fdd.md` and get it approved. The FDD says WHAT the solution
 does, in the stakeholders' language; the TDD says HOW. It is optional in

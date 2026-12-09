@@ -1,14 +1,17 @@
 ---
 name: understand
-description: Build a code-verified working understanding of any existing interface or integration - what it does, how it is triggered, what data it moves, everything upstream and downstream, and how it fails and recovers - explained in layers with source references, then interrogated in Q&A until the user's mental model matches the code. Use whenever the user wants to understand, explain, explore, or be walked through how an existing interface, integration, batch job, API, data pipeline, report, or component works - including questions like "what does X do", "where does X get its data", "what happens when X fails", or "what would break if we touched X" - even when no change or document has been requested.
+description: Code-verified understanding of an existing interface, batch job, API, pipeline, report or component - trigger, data, dependencies both ways, failure and recovery - explained in layers, then Q&A. Use for questions like 'what does X do', 'where does X get its data', 'what breaks if we touch X'.
 argument-hint: "<interface/integration name, entry point, or question about it>"
 ---
 
 # /understand — a working model of an existing interface
 
 > `<root>` is what `ses root` prints. Run framework scripts as `ses <command>`;
-> without `ses` on PATH use `python3 <skill-dir>/../../bin/ses` (`<skill-dir>`
-> = this file's folder). If neither runs, stop and ask — never guess a path.
+> without `ses` on PATH, resolve `python3 <skill-dir>/../../bin/ses`
+> (`<skill-dir>` = this file's folder) to one absolute command and reuse it.
+> If neither runs, stop and ask — never guess a path. Read each
+> `<root>/core/…` file this skill cites before acting on it, and re-read this
+> file after a context compaction or in a new session.
 
 The deliverable is understanding, not a document. What is learned lands in
 `<ws>/interface-map.md`, which /document, /change-request, /research and

@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: Read-only reviewer for PL/SQL, SQL, KSH, and Python diffs - correctness first, then compliance with the standard governing each file: the repo's own rules files (its AGENTS.md and the files it links to) for a new file, the file's own conventions for changes to an existing one. Launched by /implement before the stage closes.
+description: Read-only reviewer of a task branch's PL/SQL, SQL, KSH and Python diff - correctness first, then the repo rules that govern each file. Run by /implement.
 tools: Read, Grep, Glob, Bash
 ---
 

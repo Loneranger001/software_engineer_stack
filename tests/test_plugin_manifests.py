@@ -43,6 +43,24 @@ class CopilotPluginTest(unittest.TestCase):
             # Copilot maps Read→read, Grep/Glob→search, Bash→execute: read-only, no edit tool
             tools = {t.strip() for t in re.search(r"^tools: (.*)$", text, re.M).group(1).split(",")}
             self.assertEqual(tools, {"Read", "Grep", "Glob", "Bash"}, path)
+            self.assertLessEqual(len(frontmatter(path)["description"]), 1024, path)
+
+    def test_skills_have_valid_frontmatter(self):
+        # Copilot keys a skill by `name` (it must match the folder) and loads it when a
+        # request matches `description`, which sits in every session's context.
+        skills = sorted((ROOT / "skills").glob("*/SKILL.md"))
+        self.assertTrue(skills)
+        for path in skills:
+            fm = frontmatter(path)
+            self.assertEqual(fm.get("name"), path.parent.name, path)
+            self.assertRegex(fm["name"], r"^[a-z0-9-]{1,64}$")
+            self.assertTrue(0 < len(fm.get("description", "")) <= 1024, path)
+
+
+def frontmatter(path):
+    m = re.match(r"\A---\n(.*?)\n---\n", path.read_text(), re.S)
+    assert m, f"{path}: no frontmatter"
+    return dict(line.split(": ", 1) for line in m.group(1).splitlines() if ": " in line)
 
 
 if __name__ == "__main__":

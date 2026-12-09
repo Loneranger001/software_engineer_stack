@@ -1,14 +1,17 @@
 ---
 name: deliver
-description: Package a finished full-pipeline task - scope audit, evidence bundle, release notes, document conversion to Word/PDF/Confluence, the unit-test results workbook, branch push. The final gate before handover. Use when implementation is complete. (A change request and a document task deliver themselves.)
+description: Final gate of a full-pipeline task - scope audit, release notes, document conversion, unit-test workbook, branch push. Use when /implement is done.
 argument-hint: "[task-id]"
 ---
 
 # /deliver — audited, packaged handover
 
 > `<root>` is what `ses root` prints. Run framework scripts as `ses <command>`;
-> without `ses` on PATH use `python3 <skill-dir>/../../bin/ses` (`<skill-dir>`
-> = this file's folder). If neither runs, stop and ask — never guess a path.
+> without `ses` on PATH, resolve `python3 <skill-dir>/../../bin/ses`
+> (`<skill-dir>` = this file's folder) to one absolute command and reuse it.
+> If neither runs, stop and ask — never guess a path. Read each
+> `<root>/core/…` file this skill cites before acting on it, and re-read this
+> file after a context compaction or in a new session.
 
 ## 0. Start
 

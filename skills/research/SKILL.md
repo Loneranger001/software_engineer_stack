@@ -1,14 +1,17 @@
 ---
 name: research
-description: Investigate the codebase and external sources for the current task and produce source-referenced research notes. Runs after /intake scope approval; feeds /tech-design. Use when the user wants research done on how to implement an approved scope.
+description: Investigate the codebase (every repo) and external sources for an approved scope and write source-referenced research notes. Use after /intake, before /tech-design.
 argument-hint: "[task-id]"
 ---
 
 # /research — source-referenced investigation
 
 > `<root>` is what `ses root` prints. Run framework scripts as `ses <command>`;
-> without `ses` on PATH use `python3 <skill-dir>/../../bin/ses` (`<skill-dir>`
-> = this file's folder). If neither runs, stop and ask — never guess a path.
+> without `ses` on PATH, resolve `python3 <skill-dir>/../../bin/ses`
+> (`<skill-dir>` = this file's folder) to one absolute command and reuse it.
+> If neither runs, stop and ask — never guess a path. Read each
+> `<root>/core/…` file this skill cites before acting on it, and re-read this
+> file after a context compaction or in a new session.
 
 Produce `<ws>/research-notes.md`: everything /tech-design needs, every
 finding traceable to a source.

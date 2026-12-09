@@ -1,14 +1,17 @@
 ---
 name: implement
-description: Execute the approved implementation document step by step on a task branch - code, verify each step against the live environment where available, capture evidence, checkpoint-commit, and pass code review. Use after the impl doc is approved.
+description: Execute the approved impl doc step by step in a task worktree - code, verify against dev, capture evidence, checkpoint-commit, code review. Use after /impl-plan.
 argument-hint: "[task-id]"
 ---
 
 # /implement — execute the impl doc, verifiably
 
 > `<root>` is what `ses root` prints. Run framework scripts as `ses <command>`;
-> without `ses` on PATH use `python3 <skill-dir>/../../bin/ses` (`<skill-dir>`
-> = this file's folder). If neither runs, stop and ask — never guess a path.
+> without `ses` on PATH, resolve `python3 <skill-dir>/../../bin/ses`
+> (`<skill-dir>` = this file's folder) to one absolute command and reuse it.
+> If neither runs, stop and ask — never guess a path. Read each
+> `<root>/core/…` file this skill cites before acting on it, and re-read this
+> file after a context compaction or in a new session.
 
 Execute `<ws>/impl-doc.md` exactly: one step at a time, verified and
 committed before the next.
@@ -79,7 +82,8 @@ For each step N, in order, in the worktree of the repo it names:
    the trailer being what `ses checkpoint trailer <ws> --prefix step<N>-`
    prints (it refuses while a workspace file is staged). The task's first
    commit also names `evidence/SEALED.sha256`. One step, one repo, one
-   commit. The commit is the resume point.
+   commit. The commit is the resume point; track the loop in the harness's
+   todo tool if it has one, but a new session resumes from the commits.
 
 **Rollback rehearsal** (steps with DDL or a data migration): once the step
 verifies, run its rollback on dev, check the old state is back, re-apply and

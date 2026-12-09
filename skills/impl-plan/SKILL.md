@@ -1,14 +1,17 @@
 ---
 name: impl-plan
-description: Produce an implementation document from the approved TDD - a terse, agent-only plan of ordered commit-sized steps with per-step verification and rollback, a test plan covering every acceptance criterion, and deployment steps. Gates on user approval. Use after the TDD is approved.
+description: Terse implementation plan from the approved TDD - ordered commit-sized steps with their own verify and rollback, a test plan covering every criterion, deployment. Use after /grill.
 argument-hint: "[task-id]"
 ---
 
 # /impl-plan — executable implementation document
 
 > `<root>` is what `ses root` prints. Run framework scripts as `ses <command>`;
-> without `ses` on PATH use `python3 <skill-dir>/../../bin/ses` (`<skill-dir>`
-> = this file's folder). If neither runs, stop and ask — never guess a path.
+> without `ses` on PATH, resolve `python3 <skill-dir>/../../bin/ses`
+> (`<skill-dir>` = this file's folder) to one absolute command and reuse it.
+> If neither runs, stop and ask — never guess a path. Read each
+> `<root>/core/…` file this skill cites before acting on it, and re-read this
+> file after a context compaction or in a new session.
 
 Produce `<ws>/impl-doc.md`. /implement executes it literally, from a session
 with no memory of this one.

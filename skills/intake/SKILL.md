@@ -1,14 +1,17 @@
 ---
 name: intake
-description: Start a new engineering task from a solution design document or requirement brief. Parses the brief into a requirements summary and a scope contract, creates the task workspace, and gates on user approval of scope. Use when the user receives a new SDD, requirement brief, or work request.
+description: Start a task from a requirement brief or solution design document - create the task workspace and draft a scope contract for the user's approval. Use when a new brief, SDD or work request arrives.
 argument-hint: <path-to-brief-or-pasted-requirements> [task-id]
 ---
 
 # /intake — brief to approved scope contract
 
 > `<root>` is what `ses root` prints. Run framework scripts as `ses <command>`;
-> without `ses` on PATH use `python3 <skill-dir>/../../bin/ses` (`<skill-dir>`
-> = this file's folder). If neither runs, stop and ask — never guess a path.
+> without `ses` on PATH, resolve `python3 <skill-dir>/../../bin/ses`
+> (`<skill-dir>` = this file's folder) to one absolute command and reuse it.
+> If neither runs, stop and ask — never guess a path. Read each
+> `<root>/core/…` file this skill cites before acting on it, and re-read this
+> file after a context compaction or in a new session.
 
 Output: a workspace holding a scope contract the user has explicitly
 approved. Nothing downstream starts before that.
@@ -33,7 +36,8 @@ fails, ask the user to paste it). Read all of it.
 - Classify every statement that implies work: in-scope item, exclusion,
   constraint, or open question. Nothing silently dropped; nothing invented —
   improvements you spot become questions.
-- Ambiguity becomes a question, asked in one batch.
+- Ambiguity becomes a question, asked in one batch (through the harness's
+  ask-user tool where it has one).
 - **Terms**: list the business terms the brief leans on and look each up in
   `<workspace-root>/work/domain-glossary.md`. Known → link its entry;
   unknown → `research target`. A term the brief uses differently from its

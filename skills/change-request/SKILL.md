@@ -1,14 +1,17 @@
 ---
 name: change-request
-description: Fast path for a small change to an existing interface - impact analysis, mini scope contract, surgical change, verification, delivery. Use for small CRs where the full lifecycle would be overkill; escalates to the full pipeline if impact analysis shows the change is not small.
+description: Fast path for a small change to an existing interface in one repo - impact analysis, mini scope contract, change, verify, deliver. Escalates to /intake when the change is not small.
 argument-hint: <change description or CR reference> [task-id]
 ---
 
 # /change-request — small change, full discipline
 
 > `<root>` is what `ses root` prints. Run framework scripts as `ses <command>`;
-> without `ses` on PATH use `python3 <skill-dir>/../../bin/ses` (`<skill-dir>`
-> = this file's folder). If neither runs, stop and ask — never guess a path.
+> without `ses` on PATH, resolve `python3 <skill-dir>/../../bin/ses`
+> (`<skill-dir>` = this file's folder) to one absolute command and reuse it.
+> If neither runs, stop and ask — never guess a path. Read each
+> `<root>/core/…` file this skill cites before acting on it, and re-read this
+> file after a context compaction or in a new session.
 
 `analyze → mini-contract → change → verify → deliver`. Fewer documents; the
 same verification and scope discipline.

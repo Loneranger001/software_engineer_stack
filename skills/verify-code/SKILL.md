@@ -1,14 +1,17 @@
 ---
 name: verify-code
-description: Verify PL/SQL, SQL, KSH, or Python code by running it against live dev environments where available (Oracle via SQL*Plus/SQLcl, Unix host for KSH, project Python), with documented static fallbacks. Captures evidence files. Used by /implement and /change-request, or standalone.
+description: Verify PL/SQL, SQL, KSH or Python by running it against dev (SQL*Plus/SQLcl, an ssh host, the project's Python), with a recorded static fallback and evidence files. Used by /implement and /change-request, or standalone.
 argument-hint: <file(s) or directory to verify> [--task <task-id>]
 ---
 
 # /verify-code — run it, don't trust it
 
 > `<root>` is what `ses root` prints. Run framework scripts as `ses <command>`;
-> without `ses` on PATH use `python3 <skill-dir>/../../bin/ses` (`<skill-dir>`
-> = this file's folder). If neither runs, stop and ask — never guess a path.
+> without `ses` on PATH, resolve `python3 <skill-dir>/../../bin/ses`
+> (`<skill-dir>` = this file's folder) to one absolute command and reuse it.
+> If neither runs, stop and ask — never guess a path. Read each
+> `<root>/core/…` file this skill cites before acting on it, and re-read this
+> file after a context compaction or in a new session.
 
 Live mode proves the code works; static fallback proves it parses and
 conforms. Every run writes evidence (`<root>/templates/test-evidence.md`)

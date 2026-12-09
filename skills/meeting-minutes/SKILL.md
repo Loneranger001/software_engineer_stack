@@ -1,6 +1,6 @@
 ---
 name: meeting-minutes
-description: "Create accurate, structured minutes of meeting from raw notes, transcripts, recordings converted to text, or an existing draft. Use when asked to write, clean up, summarize, or format meeting notes; capture decisions, confirmations, actions, attendees, open questions, and follow-ups; or produce concise or detailed meeting minutes."
+description: "Structured meeting minutes - decisions, confirmations, actions, attendees, open questions - from notes, a transcript or a draft, as a summary or in detail. Use when asked to write, clean up or format meeting notes."
 argument-hint: "Provide or reference the meeting notes/transcript; optionally specify summary or detailed output"
 user-invocable: true
 ---

@@ -1,14 +1,17 @@
 ---
 name: tech-design
-description: Produce a technical design document (TDD) from the approved scope contract and research notes, with full requirements traceability and fact-checked claims. Gates on user approval. Use when research is done and a technical design is needed.
+description: Technical design document (TDD) from the approved scope and research - traceable to every requirement, fact-checked against the code, user-approved. Use after /research.
 argument-hint: "[task-id]"
 ---
 
 # /tech-design — traceable technical design document
 
 > `<root>` is what `ses root` prints. Run framework scripts as `ses <command>`;
-> without `ses` on PATH use `python3 <skill-dir>/../../bin/ses` (`<skill-dir>`
-> = this file's folder). If neither runs, stop and ask — never guess a path.
+> without `ses` on PATH, resolve `python3 <skill-dir>/../../bin/ses`
+> (`<skill-dir>` = this file's folder) to one absolute command and reuse it.
+> If neither runs, stop and ask — never guess a path. Read each
+> `<root>/core/…` file this skill cites before acting on it, and re-read this
+> file after a context compaction or in a new session.
 
 Produce `<ws>/tdd.md` and get it approved. It is one document for people and
 agents: the user approves it; /grill and /impl-plan work from it.

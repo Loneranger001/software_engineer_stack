@@ -1,6 +1,6 @@
 ---
 name: scope-auditor
-description: Read-only auditor that compares a task's final diff and artifacts against its approved scope contract and reports violations. Launched by /deliver (always) and /change-request (multi-file changes). Verdict gates delivery.
+description: Read-only auditor of a task's diff and artifacts against its approved scope contract; its verdict gates delivery. Run by /deliver and /change-request.
 tools: Read, Grep, Glob, Bash
 ---
 

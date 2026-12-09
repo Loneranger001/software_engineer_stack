@@ -1,14 +1,17 @@
 ---
 name: grill
-description: Adversarial interrogation of the technical design before the implementation document is written - stress-test the TDD with concrete edge-case scenarios, fix the gaps the evidence can answer, and grill the user for the answers it cannot. Runs between /tech-design and /impl-plan.
+description: Adversarial edge-case interrogation of an approved TDD - fix the gaps the evidence settles, grill the user for the rest. Use between /tech-design and /impl-plan.
 argument-hint: "[task-id]"
 ---
 
 # /grill — the design survives the interview, or it changes
 
 > `<root>` is what `ses root` prints. Run framework scripts as `ses <command>`;
-> without `ses` on PATH use `python3 <skill-dir>/../../bin/ses` (`<skill-dir>`
-> = this file's folder). If neither runs, stop and ask — never guess a path.
+> without `ses` on PATH, resolve `python3 <skill-dir>/../../bin/ses`
+> (`<skill-dir>` = this file's folder) to one absolute command and reuse it.
+> If neither runs, stop and ask — never guess a path. Read each
+> `<root>/core/…` file this skill cites before acting on it, and re-read this
+> file after a context compaction or in a new session.
 
 The fact-check proves the TDD's claims TRUE; this stage attacks its
 COMPLETENESS — the cases nobody wrote down.
@@ -66,7 +69,8 @@ only `from-code` or `unconfirmed`. They are always `ask-user`.
 Interview until the `ask-user` list is empty. Ask concrete scenarios with a
 proposed default ("Rerun for a date with GBP rows — replace, reject or
 merge? The design replaces (tdd §4.2)."). One theme at a time, highest blast
-radius first, up to 4 questions a round; follow up until answered.
+radius first, up to 4 questions a round through the harness's ask-user tool
+where it has one; follow up until answered.
 
 - Each answer lands at once: TDD section, §7 `G<n>` when testable, the grill
   log. A term that holds in every repo goes to the glossary as

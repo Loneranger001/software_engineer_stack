@@ -1,6 +1,6 @@
 ---
 name: doc-fact-checker
-description: Read-only fact checker that verifies every claim in a generated document (TDD, FDD, KB article, how-to, understanding doc) against the actual code and captured evidence. Launched by /tech-design, /func-design and /document before their gates close, and by /grill on the TDD sections it edited.
+description: Read-only checker that verifies every claim in a TDD, FDD, KB article, how-to or understanding doc against the code and captured evidence. Run by the design and document stages.
 tools: Read, Grep, Glob, Bash
 ---
 
