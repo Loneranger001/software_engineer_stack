@@ -5,7 +5,7 @@ Reviewers judge work without the author's context. Their procedures live in
 option the harness offers:
 
 1. `custom-agent` — the installed agent of that name; Copilot lists a plugin's
-   agents as `software-engineer-stack:<name>`. Delegate to it as a subagent.
+   agents as `ses:<name>`. Delegate to it as a subagent.
 2. `subagent` — a fresh subagent told to read that file in full, follow it,
    and stay read-only.
 3. `self-pass` — no subagents: a separate pass by you that re-reads every

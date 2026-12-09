@@ -45,15 +45,17 @@ Walkthrough of a whole task: [docs/walkthrough.md](docs/walkthrough.md).
 2. **Install:**
    ```sh
    copilot plugin marketplace add Loneranger001/software_engineer_stack
-   copilot plugin install software-engineer-stack@se-stack
+   copilot plugin install ses@se-stack
    ```
    Or run the same two as `/plugin marketplace add …` and `/plugin install …` in a Copilot chat. VS Code: enable `chat.plugins.enabled`; it picks up CLI installs (`~/.copilot/installed-plugins/`).
-3. **Check:** `copilot skill list` shows the 15 skills; `/agent` lists the three reviewers. Plugin skills and agents carry the plugin's prefix — `/software-engineer-stack:intake`, `software-engineer-stack:code-reviewer` — which this README drops for short.
+3. **Check:** `copilot skill list` shows the 15 skills; `/agent` lists the three reviewers. Plugin skills and agents carry the plugin's prefix — `/ses:intake`, `ses:code-reviewer` — which this README drops for short.
 4. **Put `ses` and `ses-capture` on PATH** (recommended — Copilot doesn't put plugin executables on PATH, and without this every call is a long `python3 …/bin/ses` path that no approval rule can match):
-   `ln -s ~/.copilot/installed-plugins/se-stack/software-engineer-stack/bin/ses* ~/.local/bin/`
+   `ln -sf ~/.copilot/installed-plugins/se-stack/ses/bin/ses* ~/.local/bin/`
 5. Export the environment variables below in your shell profile, then restart Copilot / VS Code.
 
-Nothing is installed per work repo. Update with `copilot plugin update software-engineer-stack` (VS Code: **Chat: Update Plugins**).
+Nothing is installed per work repo. Update with `copilot plugin update ses` (VS Code: **Chat: Update Plugins**).
+
+**Upgrading from 0.19 or earlier**, where the plugin was named `software-engineer-stack`: `copilot plugin uninstall software-engineer-stack`, `copilot plugin marketplace update se-stack`, install `ses@se-stack` as above, and redo the link in step 4. Task workspaces carry over unchanged.
 
 | Variable | Used for |
 |---|---|

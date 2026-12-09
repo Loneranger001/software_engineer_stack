@@ -8,7 +8,7 @@
   },
   "plugins": [
     {
-      "name": "software-engineer-stack",
+      "name": "ses",
       "source": "./",
       "description": "Brief → research → design → grill → plan → verified code → audited delivery, plus change requests and documentation"
     }
