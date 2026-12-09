@@ -30,7 +30,7 @@ flowchart LR
 | `/implement` | Execute step by step in a worktree, verified and checkpoint-committed | Code review + recorded PASS |
 | `/deliver` | Scope audit, release notes, conversions, UT workbook, push | Scope auditor passes |
 | `/change-request` | Fast path for a small change in one repo | Inline approvals |
-| `/understand` | Code-verified model of an existing interface, then Q&A | — |
+| `/understand` | Code-verified model of an existing interface, then Q&A (slash command only) | — |
 | `/document` | How-to, KB article or understanding doc, fact-checked | Fact-checker passes |
 | `/verify-code` | Run code against dev (static fallback otherwise) | — |
 | `/unit-test-results` | Unit-test workbook (XLSX/ODS) rendered from the evidence | Every test case complete |

@@ -1,7 +1,8 @@
 ---
 name: understand
-description: Code-verified understanding of an existing interface, batch job, API, pipeline, report or component - trigger, data, dependencies both ways, failure and recovery - explained in layers, then Q&A. Use for questions like 'what does X do', 'where does X get its data', 'what breaks if we touch X'.
+description: Code-verified working model of an existing interface, batch job, API, pipeline, report or component - trigger, data, dependencies both ways, failure and recovery - traced into a task workspace, explained in layers, then Q&A. Slash command only; a passing question about code is answered directly.
 argument-hint: "<interface/integration name, entry point, or question about it>"
+disable-model-invocation: true
 ---
 
 # /understand — a working model of an existing interface
@@ -19,6 +20,10 @@ The deliverable is understanding, not a document. What is learned lands in
 /func-design reuse. Explain what the code DOES, not what anyone believes.
 
 ## 0. Start
+
+Run only when the user invoked /understand or asked for it by name. Loaded
+for a passing question instead, answer it directly and offer /understand for
+the full, recorded trace — don't create a workspace.
 
 1. Paths and repos per `<root>/core/repo-resolution.md` (from a parent
    folder, ask which repo the interface lives in); create or resume:

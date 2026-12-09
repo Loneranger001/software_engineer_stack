@@ -55,6 +55,13 @@ class CopilotPluginTest(unittest.TestCase):
             self.assertEqual(fm.get("name"), path.parent.name, path)
             self.assertRegex(fm["name"], r"^[a-z0-9-]{1,64}$")
             self.assertTrue(0 < len(fm.get("description", "")) <= 1024, path)
+            for flag in ("disable-model-invocation", "user-invocable"):
+                self.assertIn(fm.get(flag, "false"), ("true", "false"), path)
+
+    def test_understand_is_slash_command_only(self):
+        # It creates a task workspace; a passing "what does X do" must not load it.
+        fm = frontmatter(ROOT / "skills" / "understand" / "SKILL.md")
+        self.assertEqual(fm.get("disable-model-invocation"), "true")
 
 
 def frontmatter(path):
