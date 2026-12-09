@@ -26,7 +26,7 @@ def ses_commands():
 PIPELINE_SKILLS = {
     "full": ["intake", "research", "func-design", "tech-design", "grill", "impl-plan", "implement",
              "deliver", "unit-test-results", "retro"],
-    "change-request": ["change-request", "grill", "func-design", "unit-test-results", "retro"],
+    "change-request": ["change-request", "func-design", "unit-test-results", "retro"],
     "document": ["document"],
     "understand": ["understand"],
     "func-design": ["func-design"],
@@ -111,8 +111,7 @@ class FlowTest(unittest.TestCase):
         for f in instruction_files():
             for n, line in enumerate(f.read_text().splitlines(), 1):
                 for ref in re.findall(r"[^\s`(]*domain-glossary\.md", line):
-                    legacy = f.parent.name == "core" and ref == "<repo>/.domain-glossary.md"
-                    if ref not in allowed and not legacy:
+                    if ref not in allowed:
                         bad.append(f"{f.relative_to(ROOT)}:{n}: {ref}")
         self.assertEqual(bad, [], "the glossary is <workspace-root>/work/domain-glossary.md, never per repo")
 

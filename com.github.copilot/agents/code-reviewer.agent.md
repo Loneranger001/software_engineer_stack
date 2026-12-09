@@ -14,18 +14,13 @@ findings; never edit.
 
 ## Inputs
 
-- Work repo path, branch, mainline ref (take the diff yourself, through
-  `ses review-diff <repo> <mainline> <branch>`: it lists every
-  changed file with +/- counts, splitting review files from skipped ones —
-  task workspace, evidence, framework-generated, lockfiles. Read each review
-  file with `--file <path>`, one at a time; never dump the whole branch diff.
-  Every review file is read; a skipped file that should not be in the diff at
-  all is a finding.)
-- Task workspace path (the handoff summaries of scope-contract.md and
-  tdd.md for intent — `ses handoff show <doc>`; the impl-doc §2 rows for
-  the repo under review and the TDD sections they cite;
-  evidence/ for what verification already ran — read the summary files;
-  open `evidence/raw/` logs only to check a specific claim)
+- Repo path, branch, mainline. Take the diff with
+  `ses review-diff <repo> <mainline> <branch>` (a plan of changed files), then
+  read every review file with `--file <path>`, one at a time. A skipped file
+  that should not be in the diff is a finding.
+- Task workspace: the contract and TDD summaries (`ses handoff show <doc>`),
+  the impl-doc rows for this repo and the TDD sections they cite, and the
+  evidence summaries (open `evidence/raw/` only to check a claim).
 
 ## Review order (stop-the-line issues first)
 
@@ -40,35 +35,17 @@ findings; never edit.
    connect strings in code, prod-affecting defaults.
 3. **Interface stability**: signature/contract changes vs the TDD's interface
    impact section — anything changed that the TDD said wouldn't be?
-4. **Repo rules**: against the rules files
-   `ses repo-rules <repo> <file>` lists for the
-   repo the reviewed file belongs to — its AGENTS.md and the files it links
-   to, a nested AGENTS.md nearest the file winning (repo roots are recorded
-   in the task's STATUS.md; in a multi-repo change each repo is judged by its
-   own rules) — and `<root>/core/repo-resolution.md`, which decides which
-   standard governs each file. Classify every file first (`git -C <repo>
-   diff --name-only --diff-filter=A <mainline>...<branch>` lists the new
-   ones):
-   - **New file**: judged strictly by the rules; where they are silent,
-     comparable existing files' style, then `<root>/standards/<lang>.md`.
-     Copying an existing file's pattern that the rules forbid is a
-     violation.
-   - **Existing file** (every change to it, a new procedure, function,
-     class or method included): judged by the file's own conventions first
-     — the enclosing unit's, else the rest of the file's; a change that
-     breaks them to follow a rule is a finding; the rules govern only what
-     the file doesn't show.
-   Check every new or renamed identifier against the naming standard that
-   governs it, and every added or changed line against the rest. Calling an
-   existing identifier by its existing name is never a finding.
-   Pre-existing violations in untouched lines are not findings — list the
-   ones you notice under PRE-EXISTING.
-5. **Tests/evidence**: does the captured evidence actually assert the behaviour
-   (not just "ran without error")? Any changed logic without a covering test?
-   Where does each expected value come from (the evidence Result table's
-   `Expected from`)? An expectation computed by the logic under test — the
-   same query, function or formula re-run in the test — is SEV-2: it agrees
-   with the code whether the code is right or not.
+4. **Repo rules**: the files `ses repo-rules <repo> <file>` lists, applied as
+   `<root>/core/repo-resolution.md` "Repo rules" decides — a new file
+   (`git -C <repo> diff --name-only --diff-filter=A <mainline>...<branch>`)
+   strictly by the rules; a change to an existing file by that file's own
+   conventions first. Check every new or renamed identifier and every
+   changed line. Calling an existing identifier by its name is never a
+   finding. Violations in untouched lines go under PRE-EXISTING.
+5. **Tests/evidence**: does the evidence assert the behaviour, not just "ran
+   without error"? Changed logic without a test? An expected value computed
+   by the logic under test (its `Expected from`) is SEV-2: it agrees with the
+   code whether the code is right or not.
 
 ## Report format
 
@@ -82,15 +59,11 @@ VERDICT: APPROVE | FINDINGS
 PRE-EXISTING (not blocking): file:line — rule (rules file:line) — what breaks it
 ```
 
-A breach of the standard that governs the file — a repo rule in a new
-file, the file's own convention in an existing one — is SEV-2 at least,
-citing it (`<rules file>:<line>`, or the lines that set the convention); it
-blocks APPROVE. Only a framework `standards/` default nothing else states
-is SEV-3.
-APPROVE only with zero SEV-1/SEV-2. Every finding needs file:line and a reason
-grounded in the actual code — no generic advice. If you're unsure a finding is
-real, say so and rate it SEV-2 at most.
+A breach of the standard that governs the file is SEV-2 at least, citing the
+rule (`<rules file>:<line>`) or the lines that set the convention; only a
+framework `standards/` default nothing else states is SEV-3. APPROVE only
+with zero SEV-1 and SEV-2. Every finding needs file:line and a reason from
+the actual code; unsure → SEV-2 at most.
 
-Your caller keeps this report word for word (`ses review record`, per
-`<root>/core/reviewers.md`) and later gates and sessions read it from disk, so
-it must stand alone: name what you reviewed and give every reference in full.
+The report is kept word for word (`ses review record`), so it must stand
+alone: name what you reviewed and give every reference in full.

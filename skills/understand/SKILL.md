@@ -4,140 +4,56 @@ description: Build a code-verified working understanding of any existing interfa
 argument-hint: "<interface/integration name, entry point, or question about it>"
 ---
 
-# /understand — build a working model of an existing interface
+# /understand — a working model of an existing interface
 
-> Framework files: `<root>` is what `ses root` prints — run it once. Every
-> framework script runs as `ses <command>` (`ses help` lists them). If `ses`
-> is not on PATH, use `python3 <skill-dir>/../../bin/ses` in its place —
-> `<skill-dir>` is the folder this SKILL.md was loaded from — here and for
-> every `ses` below. If neither runs, stop and ask the user (README →
-> Install); never guess another path.
+> `<root>` is what `ses root` prints. Run framework scripts as `ses <command>`;
+> without `ses` on PATH use `python3 <skill-dir>/../../bin/ses` (`<skill-dir>`
+> = this file's folder). If neither runs, stop and ask — never guess a path.
 
-The deliverable is understanding, not a document: a layered, source-referenced
-explanation the user can interrogate until their mental model matches the code.
-Everything learned lands in an **interface map** (`<ws>/interface-map.md`)
-that later stages — /document, /change-request, /research, /func-design — reuse instead of
-re-investigating.
+The deliverable is understanding, not a document. What is learned lands in
+`<ws>/interface-map.md`, which /document, /change-request, /research and
+/func-design reuse. Explain what the code DOES, not what anyone believes.
 
-The defining rule is shared with /document: explain what the code DOES, not
-what anyone (comments, wikis, the user, folklore) believes it does.
+## 0. Start
 
-## 0. Preamble
-
-1. Load applicable lessons: `ses lessons understand` — it prints only
-   the matching entries; don't read the lesson files whole. Once the
-   workspace exists, re-run it as `ses lessons understand --ws <ws>`: the
-   repos and languages then come from STATUS.md, and lessons tagged for
-   another repo drop out.
-2. Resolve `<work-repo>`, `<workspace-root>`, and the `<repo-set>` per
-   `<root>/core/repo-resolution.md` — with a parent folder as
-   cwd, ask which repo the interface lives in; enumerate the rest with
-   `ses list-repos <repos-folder>` and confirm
-   the list (§3 maps dependencies across all of them) — then create the
-   workspace:
-   `ses new-task <task-id> auto understand <work-repo> <repo-set>`.
-   Stage state is read and recorded with
-   `ses status` (`<ws>` =
-   `<workspace-root>/work/<id>`).
-   If a previous run already mapped this interface (an existing
-   `<workspace-root>/work/*/interface-map.md` naming it), offer to resume/refresh that map
-   instead of starting over — check its recorded commit for staleness first.
-3. Agree the target and intent in one or two sentences: which interface, and
-   what the user is trying to learn — general orientation, a specific
-   question, or reconnaissance before a change. Record it:
-   `ses status field <ws> intent "<target — what the user wants to learn>"`.
-   A specific question focuses where to go deep; it does not skip the trace,
-   because answers given without the surrounding flow are how folklore starts.
-4. Read `<workspace-root>/work/domain-glossary.md` if present and the rules files
-   `ses repo-rules <work-repo>` lists — they hold knowledge
-   already confirmed; never re-derive or re-ask what is established there.
-   Use the full path / the script, not a bare filename: run from a parent
-   folder, a bare check reports "absent" for a file that exists, and
-   re-asking answered questions is exactly the failure this stage exists to
-   prevent.
-5. Unknowns follow `<root>/core/decision-protocol.md`:
-   anything the code or a reachable environment can answer gets checked, not
-   guessed; what only people can answer goes to open questions.
+1. Paths and repos per `<root>/core/repo-resolution.md` (from a parent
+   folder, ask which repo the interface lives in); create or resume:
+   `ses new-task <task-id> auto understand <work-repo> <repo-set>`. If a map
+   of this interface already exists (`<workspace-root>/work/*/interface-map.md`),
+   offer to refresh it — check its commit first.
+2. Record the target and what the user wants to learn:
+   `ses status field <ws> intent "<target — goal>"`. A specific question
+   focuses the depth; it does not skip the trace.
+3. `ses lessons understand --ws <ws>`. Read the glossary and the rules
+   `ses repo-rules <work-repo>` lists — never re-ask what they settle.
+   Unknowns per `<root>/core/decision-protocol.md`.
 
 ## 1. Locate and classify
 
-1. Find the real entry points. The name the user gave may be a job name, a
-   package, a script, an endpoint, or a business term — grep broadly
-   (scheduler definitions, wrapper scripts, package specs, config/routing)
-   and, if more than one candidate matches, confirm with the user which one
-   they mean before investing in a trace.
-2. Classify the interface type — **batch job | online/API | data pipeline |
-   report/extract | library** — using the same emphasis map as
-   `<root>/templates/understanding-doc.md`. The type decides
-   where depth matters (a batch job's schedule and recovery, an API's entry
-   points and error contract, a pipeline's lineage and restartability). The
-   SAME type always gets the SAME emphasis, so explanations of different
-   interfaces stay comparable.
-3. Start `<ws>/interface-map.md` from
-   `<root>/templates/interface-map.md` and fill the identity
-   section now. `ses status set <ws> classify=done`.
+1. Find the real entry points (scheduler entries, wrappers, package specs,
+   config). Several candidates → confirm which one with the user.
+2. Classify: batch job | online/API | data pipeline | report/extract |
+   library — with the emphasis map in `<root>/templates/understanding-doc.md`.
+3. Start interface-map.md from `<root>/templates/interface-map.md`; fill the
+   identity section. `ses status set <ws> classify=done`.
 
-## 2. Trace one real flow end-to-end
+## 2. Trace one real flow
 
-Read, don't skim. Signatures and comments describe intent; only the code
-describes behaviour.
+Follow the main path from trigger to final effect, each hop as
+`<repo>:<path>:<line>`, error paths included (how failure surfaces, what is
+left behind, how it restarts). Where reachable, run read-only checks and
+capture them in `evidence/` — never anything with side effects on shared
+data. Build the fact table as you go. Inferences are labelled `INFERRED`;
+the code wins over names and comments. `ses status set <ws> trace=done`.
 
-1. Follow the main path from trigger to final effect: scheduler/caller →
-   entry point → every intermediate hop → outputs/side effects. Record each
-   hop with `<repo>:<path>:<line>`.
-2. Where the environment is reachable (`$SES_DB_CONN`, `$SES_KSH_HOST`,
-   `$SES_PY`), RUN things to confirm behaviour — queries, `--help`, dry-run
-   modes, log inspection — and capture outputs to `evidence/`. Never execute
-   anything with side effects on shared data.
-3. Build the fact table in interface-map.md as you go: claim → source
-   (`<repo>:<path>:<line>` / query / run output). It is both the backbone of every later
-   explanation and the resume point if the session dies.
-4. Error paths are part of the flow, not an appendix: how failure surfaces
-   (return codes, exceptions, alert/log tables), what state is left behind,
-   and how the interface is restarted or recovered.
+## 3. Map dependencies
 
-Accuracy rules (same as /research): every finding gets a source; inferences
-are labelled `INFERRED` with their evidence and an open question to confirm;
-when a name or comment disagrees with the code, the code wins.
-
-`ses status set <ws> trace=done`.
-
-## 3. Map the dependencies both directions
-
-Search **every repo in `<repo-set>`**, not just the one the interface lives
-in (`ses status get <ws> repos-analyzed`). Consumers in a
-sibling repo are the ones nobody remembers at change time — which is precisely
-why they belong on the map.
-
-1. **Upstream**: what feeds or triggers it — source tables/files, schedules,
-   calling jobs/services, configuration it reads.
-2. **Downstream**: what consumes or depends on it — grep for its outputs,
-   its package/proc names, its file names, its table writes.
-3. **Associated objects**: wrappers, shared packages, DDL, monitoring hooks.
-4. Search with `ses search --ws <ws> --ref mainline -- <patterns>` (counts
-   first, every repo, then open the hits that matter) and record its per-repo
-   rows — command and sha — so the map is reproducible
-   — "nothing depends on this" requires showing the search that found nothing,
-   in each repo it was run against. Qualify nodes and references with their
-   repo (`<repo>:<path>:<line>`), and group the diagram's nodes by repo so a
-   cross-repo dependency is visible as one.
-5. Draw the mermaid dependency map in interface-map.md (upstream / interface /
-   downstream subgraphs, labelled edges). Diagram and tables must agree in
-   both directions — a node without a table row, or vice versa, is a gap.
-
+Upstream (feeds, schedules, callers, config), downstream (consumers of its
+outputs, names, tables), associated objects — searched in every repo with
+`ses search --ws <ws> --ref mainline -- <patterns>`, rows kept. Group
+diagram nodes by repo; diagram and tables agree both ways.
 `ses status set <ws> map=done`.
 
-## 4–6. Explain, Q&A, close — load `explain.md`
+## 4–6. Explain, Q&A, close
 
-When `map=done`, read `explain.md` in this skill's directory
-(`<root>/skills/understand/explain.md`) and follow it: §4
-explain in layers, §5 Q&A until the model holds, §6 close and hand off. It is
-kept separate so the investigation stages above load without it; a run that
-stops at the map never needs it. If the user opened with a specific question,
-§4 says to answer that first — with its evidence.
-
-## Fault tolerance
-
-interface-map.md is written incrementally, fact table first. On interruption,
-the next run reads STATUS.md and the map, and continues from the first stage
-gate still pending — re-verifying nothing that already carries a source.
+At `map=done`, read `<root>/skills/understand/explain.md` and follow it.

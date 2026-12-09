@@ -1,18 +1,11 @@
 # Grill checklist
 
-Run before marking the grill stage done.
+Judgment the scripts can't check. Run before marking the grill done.
 
-- [ ] Every category (data, lifecycle, interface, temporal, environment, security/ops, deploy/rollback) has ≥1 concrete scenario using the task's real objects — or an explicit n/a with reason
-- [ ] Every `covered` verdict cites where the design handles it (TDD § / `<repo>:<path>:<line>`) — no bare assertions
-- [ ] Every `gap-fixed` scenario had one defensible behaviour, traces to an S#/A# (change request: a mini-contract Change bullet), and passes decision-protocol §2 — a choice between behaviours went to the user instead
-- [ ] Every `gap-fixed` scenario was actually edited into the TDD (design section, plus a §7 `G#` row when testable) or, for a change request, into analysis.md (plus an acceptance criterion A# tagged `(grill #n)`), not just logged
-- [ ] Every `out-of-scope` verdict cites the contract exclusion it relies on
-- [ ] Zero `ask-user` items remain unanswered — each is answered (landed in the TDD or analysis.md) or explicitly deferred by the user (verbatim in the grill log and PARKED.md; a plain-words risk row in TDD §11, or the mini contract's Risks)
-- [ ] Answers that changed an approved FDD's business rules or exceptions went through an FDD amendment and re-approval first
-- [ ] Terminology challenges resolved by the user, never by assumption; load-bearing resolutions recorded in the TDD
-- [ ] Checkable scenarios were checked against code/dev DB, not reasoned about (decision-protocol §1)
-- [ ] Full pipeline: TDD handoff summary names every `G#` row; `ses handoff check` and `ses prose-lint` pass on tdd.md
-- [ ] The grill started only after `ses review current <ws> <ws>/tdd.md` passed (full pipeline, approved TDD)
-- [ ] Every TDD edit was prose-linted; the user accepted or rejected the change list first, and the edits that stand were fact-checked once (doc-fact-checker scoped to the sections `ses review changed` lists), its report kept with `--doc`, its findings resolved, and `ses review require <ws> doc-fact-checker tdd-grill` passes before the re-approval was recorded
-- [ ] An approved TDD the grill edited was re-approved once, from a single change list, and the re-approval recorded in the TDD header and STATUS (no edits → none needed)
-- [ ] Full pipeline: STATUS.md updated — grill → done (or waived, with who/when), next action /impl-plan, or TDD approval first when it was grilled unapproved. Change request: the grill log's Close line written; an already-approved mini contract the grill changed was re-approved
+- [ ] Every category has at least one concrete scenario with the task's real objects, or `n/a` with a reason
+- [ ] Every `covered` cites where; every `out-of-scope` cites its exclusion
+- [ ] Every `gap-fixed` had one defensible behaviour, traces to an S#/A#, passes decision-protocol §2, and was actually edited into the TDD (with a §7 G# when testable)
+- [ ] Checkable scenarios were checked against code or the dev DB, not reasoned about
+- [ ] No `ask-user` row is left: each answered and landed, or deferred by the user verbatim (grill log, PARKED.md, a TDD §11 risk)
+- [ ] Terminology challenges were resolved by the user; an answer changing an approved FDD amended the FDD first
+- [ ] An edited, approved TDD was re-approved once from one change list

@@ -5,10 +5,7 @@
 - Intent of this investigation: {orientation | specific question: "…" | pre-change reconnaissance}
 - Investigated: {date} — statements verified against the code at the commit above.
 
-<!-- Working map built by /understand. Lighter than an understanding-doc: it
-     records what was verified and where, so explanations, Q&A, and later
-     stages (/document, /change-request, /research, /func-design) build on it instead of
-     re-investigating. Same emphasis-by-type rules as understanding-doc.md. -->
+<!-- Built by /understand; reused by later stages. Emphasis by type as in understanding-doc.md. -->
 
 ## 1. Identity
 
@@ -32,9 +29,7 @@ how failure surfaces, what state is left, how it recovers.}
 
 ## 3. Dependency map
 
-<!-- Both directions, with the searches recorded so the map is reproducible.
-     "None found" requires showing the search that found none. Diagram and
-     tables must agree in both directions. -->
+<!-- Diagram and tables agree both ways. -->
 
 ```mermaid
 flowchart LR
@@ -68,14 +63,11 @@ flowchart LR
 
 ### Searches used
 
-<!-- The rows `ses search` prints, one per repo, kept as printed: a row is
-     reused while that repo's sha is unchanged. -->
 | Repo | Ref@sha | Search command | Result |
 |---|---|---|---|
 
 ## 4. Fact table
 
-<!-- The backbone of every explanation given, and the resume point. -->
 
 | # | Claim | Source (repo:path:line / query / run output) | Status |
 |---|---|---|---|

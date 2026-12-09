@@ -8,9 +8,7 @@
 
 <!-- handoff:start -->
 ## Handoff summary
-<!-- Written last, at this stage's gate, and updated in the same edit as any
-     amendment. Later stages read ONLY this block unless they need a section's
-     detail. One line per ID; max 40 lines. Check: ses handoff check <file>. -->
+<!-- Written last; kept current with every amendment. One line per ID, max 40 lines (ses handoff check). -->
 - Contract version: {n}
 - Recommended option: {one line} (decision lands in /tech-design)
 - Affected: {repo}:{path} — {role, one line}
@@ -37,10 +35,7 @@
 
 ### Cross-repo search record
 
-<!-- Every repo in the analysis scope, including those with no hits — a repo -->
-<!-- that was never searched and a repo with no callers look identical in a -->
-<!-- summary, and only this table tells them apart. Rows come from -->
-<!-- ses search; later stages reuse a row while its sha is unchanged. -->
+<!-- The rows ses search prints, one per repo, no-hit repos included. -->
 | Repo | Ref@sha | Search command | Result |
 |---|---|---|---|
 | {repo-a} | {origin/main@1a2b3c4} | {git -C … grep -c -I -E -e PKG_X origin/main --} | {4 match(es) in 2 file(s) — see call graph} |
@@ -58,10 +53,7 @@ commands used to establish this, so the result is reproducible.}
 
 ### Business terms
 
-<!-- Every term intake marked as a research target, grounded in every repo. -->
-<!-- Same meaning in every repo → `global`: one row, also written to the -->
-<!-- glossary. Meaning differs by repo → one row per repo; it stays out of the -->
-<!-- glossary, and TDD/FDD §1 define it from here for the repo they concern. -->
+<!-- Same meaning everywhere → global (also in the glossary); else one row per repo. -->
 | Term | Scope | Meaning | Source |
 |---|---|---|---|
 | {Order} | global | {Order means purchase order; it exists in ORDHEAD (header) and ORDSKU (detail).} | {schema-repo:ddl/ordhead.sql:1} |

@@ -6,32 +6,12 @@
 - Audience: {who reads it: business owner, functional analysts, UAT testers, developers}
 - Author: Claude, reviewed by {user}
 
-<!-- FUNCTIONAL LEVEL ONLY (skills/func-design/SKILL.md, "Abstraction rules"):
-     WHAT the system does, WHEN, under WHICH business rules, with WHAT effect
-     on data — never HOW it is coded. Allowed: component names, table.column
-     names that pin down business meaning, code values and their meaning,
-     file names, numbered plain-language steps, decision tables, mermaid
-     business flows. Not allowed: code, SQL, pseudocode, DDL, data types,
-     indexes, hints, commit points, variable names, error codes.
-     Mechanical floor: ses fdd-lint <file>.
-     ONE DOCUMENT FOR PEOPLE AND AGENTS: stakeholders read and approve it,
-     and /tech-design, /grill and the reviewers work from it. Keep it
-     complete and exact, and write every sentence in plain words and short
-     sentences per <root>/standards/writing.md (check: ses prose-lint
-     <file>). Say what the system does, never how the design was made: no
-     research, task, scope contract, or stage names. Say the thing, then
-     give its ID in brackets or in a column.
-     This file is the one version people receive, converted as written.
-     A business view (ses fdd-view) is rendered only on request: it drops
-     the handoff summary, every technical:start/end region, and Appendix A —
-     keep the markers around developer-only detail. -->
+<!-- Functional level only (skills/func-design/SKILL.md "Abstraction rules"; ses fdd-lint).
+     Written to <root>/standards/writing.md (ses prose-lint). -->
 
 <!-- handoff:start -->
 ## Handoff summary
-<!-- Written last, at this stage's gate, and updated in the same edit as any
-     amendment. /tech-design reads ONLY this block unless it needs a section's
-     detail. Every FR/BR/EX/TS/Q ID in the body appears here; max 40 lines —
-     group IDs on one line where needed. Check: ses handoff check <file>. -->
+<!-- Written last; kept current with every amendment. One line per ID, max 40 lines (ses handoff check). -->
 - Contract version: {n | none (standalone or change request)}
 - Purpose: {one line}
 - Requirements: FR1 {…}; FR2 {…}
@@ -47,8 +27,6 @@
 
 ## 1. Purpose and business context
 
-<!-- Lead with what the reader needs most. A reader who stops here knows
-     what changes for them and what to decide. -->
 {The business problem, who benefits, and what changes for them. Use two
 short paragraphs at most, which a person who has not seen the brief can
 follow. For
@@ -58,12 +36,7 @@ the day that the buyer approves it."}
 
 Business terms used in this document:
 
-<!-- One row per business term this document relies on, so it reads on its -->
-<!-- own when handed over. A global term: its `Meaning` line copied VERBATIM -->
-<!-- from <workspace-root>/work/domain-glossary.md, never paraphrased — the -->
-<!-- doc-fact-checker flags a row that differs. A term the glossary leaves -->
-<!-- out because its meaning differs by repo: define it here for the repo -->
-<!-- this document concerns, from the research notes, naming the repo. -->
+<!-- Global terms: the glossary's Meaning line verbatim. Repo-specific terms: defined for their repo. -->
 
 | Term | Meaning |
 |---|---|
@@ -74,9 +47,7 @@ Business terms used in this document:
 
 ### 2.1 Functional requirements
 
-<!-- WHAT the system must do, one testable statement per row. Attached mode:
-     every in-scope S# of the contract is the source of at least one FR.
-     Standalone forward: cite the brief section. As-built: cite Appendix A. -->
+<!-- One testable statement per row. Source: S# (attached), brief § (standalone), Appendix A (as-built). -->
 | # | Requirement (what the system must do) | Source |
 |---|---|---|
 | FR1 | {Send every approved purchase order to its vendor once, on the day it is approved} | {S1} |
@@ -97,10 +68,7 @@ attached mode. "None" stated explicitly.}
 
 ### Process flow
 
-<!-- Business-level: nodes are business actions and decisions ("Select
-     approved orders", "Vendor accepts EDI?"), not code units. Group by actor
-     or system where that helps. As-built: must match the traced flow;
-     forward: built from the research call graph plus the proposed change. -->
+<!-- Business actions and decisions, not code units. -->
 ```mermaid
 flowchart TD
     T([trigger]) --> S1[business step]
@@ -113,36 +81,26 @@ flowchart TD
 
 ### Before and after this change
 
-<!-- Forward and change modes — the stakeholders' main view of what the
-     change does; change mode fills both columns from the code (before = base
-     commit, after = head commit). As-built mode: delete this subsection. -->
+<!-- Forward and change modes (change: before = base commit, after = head). As-built: delete. -->
 | Aspect | Before | After this change |
 |---|---|---|
 | {how orders reach vendors} | {…} | {…} |
 
 ## 5. Component functional design
 
-<!-- One subsection per component the function involves (package, procedure,
-     script, program, job). Logic is numbered plain-language steps: each step
-     names the data it reads or changes (table.column, with the code value and
-     its meaning) and the rule it applies (BR#), never loops, cursors, SQL, or
-     variables. A 400-line procedure becomes 5–10 steps. Litmus test: two
-     developers could implement these steps differently and both satisfy them.
-     Mark components shown only for context as "context — unchanged"; in
-     change mode, mark each new or changed step "(new)" / "(changed)". -->
+<!-- One subsection per component; plain-language steps citing table.column, code values and BR#.
+     Context-only components marked "context — unchanged"; change mode marks steps (new) or (changed). -->
 
 ### 5.1 {Component name} — {new | changed | context — unchanged}
 
 - Purpose: {one sentence}
 - Invoked by / when: {actor or caller from §3}
-<!-- technical:start -->
 - Inputs:
 
   | Input | Business meaning | Mandatory | Valid values / default |
   |---|---|---|---|
   | {run date} | {the business day being processed} | {no} | {defaults to today} |
 
-<!-- technical:end -->
 - Processing logic:
   1. {Identify the purchase orders to send: approved (`ORDHEAD.STATUS` = 'A')
      and not yet sent to the vendor (`ORDHEAD.EDI_SENT_IND` = 'N').}
@@ -159,9 +117,7 @@ flowchart TD
 
 ## 6. Business rules and validations
 
-<!-- Each rule stated once, here, and referenced by ID from §5 — never
-     restated elsewhere in different words. Multi-condition rules get a
-     decision table below. -->
+<!-- Each rule stated once, here; referenced by ID elsewhere. -->
 | # | Rule | Applies to | When violated |
 |---|---|---|---|
 | BR1 | {An order is sent only if its vendor is EDI-enabled} | {§5.1 step 2} | {order skipped, reported as EX1} |
@@ -174,10 +130,7 @@ Decision table — {rule ID}:
 
 ## 7. Data
 
-<!-- The business view of the data the function reads or changes and what it
-     MEANS. A column appears only when it carries meaning a reader needs. No
-     DDL, data types, lengths as types, indexes, or storage — a business limit
-     is stated in words ("up to 30 characters"). -->
+<!-- What the data means. No DDL or data types; limits in words. -->
 
 ### 7.1 Data elements
 
@@ -218,7 +171,6 @@ handled — in business roles, not grants.}
 
 ## 12. Operational expectations
 
-<!-- Business view, one line each; "None" stated, not implied. -->
 - Volumes: {…}
 - Timing window and service level: {…}
 - Rerun behaviour: {what a rerun does to records already processed}
@@ -234,8 +186,7 @@ Dependencies: {other changes, data, or teams this design relies on — or "None"
 
 ## 14. Functional test scenarios
 
-<!-- Business scenarios a UAT tester can run. Every FR# appears at least once;
-     attached mode: every acceptance criterion A# of the contract too. -->
+<!-- Every FR# at least once; attached mode: every A# too. -->
 | # | Scenario | Given | When | Then | Covers |
 |---|---|---|---|---|---|
 | TS1 | {approved order, EDI vendor} | {…} | {nightly run} | {order in the file, marked sent} | {FR1, A1} |
@@ -245,16 +196,9 @@ Dependencies: {other changes, data, or teams this design relies on — or "None"
 | Role | Name | Date | Decision |
 |---|---|---|---|
 
-<!-- technical:start -->
 ## Appendix A. Source references
 
-<!-- The fact table: every statement about EXISTING behaviour (all of an
-     as-built or change FDD) → its source. Change mode cites the head commit
-     for "after" claims and the base commit for "before" claims. The
-     doc-fact-checker verifies each row; a claim about existing behaviour
-     with no row is a finding. Proposed behaviour traces to §2.1 instead.
-     Dropped from the business view. -->
+<!-- Every statement about existing behaviour → its source (change mode: head commit for after, base for before). -->
 | Section | Claim | Source |
 |---|---|---|
 | {§5.1 step 1} | {orders are selected by status and sent indicator} | {repo:path:line} |
-<!-- technical:end -->

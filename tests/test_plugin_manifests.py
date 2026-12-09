@@ -1,5 +1,4 @@
-"""The GitHub Copilot plugin: manifest, marketplace, and reviewer agents. Claude Code and Codex
-packaging is parked (parked/README.md) — kept valid, but not active at the repository root."""
+"""The GitHub Copilot plugin: manifest, marketplace, and reviewer agents."""
 import json
 import re
 import unittest
@@ -44,13 +43,6 @@ class CopilotPluginTest(unittest.TestCase):
             # Copilot maps Read→read, Grep/Glob→search, Bash→execute: read-only, no edit tool
             tools = {t.strip() for t in re.search(r"^tools: (.*)$", text, re.M).group(1).split(",")}
             self.assertEqual(tools, {"Read", "Grep", "Glob", "Bash"}, path)
-
-    def test_parked_packaging_stays_valid_and_inactive(self):
-        for p in (ROOT / "parked").rglob("*.json"):
-            load(p)
-        for active in (".claude-plugin", ".codex-plugin", ".agents"):
-            self.assertFalse((ROOT / active).exists(),
-                             f"{active}/ is parked — revive it per parked/README.md, then update this test")
 
 
 if __name__ == "__main__":

@@ -51,21 +51,15 @@ flowchart TD
 
 ## 6. Dependencies & associated objects — the complete picture
 
-<!-- Both directions, exhaustively. Record the searches below so the map
-     is reproducible. "None found" requires showing the search that found none. -->
 
 ### Searches used
 
-<!-- The rows `ses search` prints, one per repo, kept as printed: a row is
-     reused while that repo's sha is unchanged. -->
 | Repo | Ref@sha | Search command | Result |
 |---|---|---|---|
 
 ### Dependency map
 
-<!-- Drawn FROM the tables below — every node/edge here must have a table row,
-     and vice versa (the fact-checker verifies both directions). Group with
-     subgraphs; style the interface itself distinctly. -->
+<!-- Drawn from the tables below; they agree both ways. -->
 ```mermaid
 flowchart LR
     subgraph upstream [Upstream]
@@ -130,9 +124,6 @@ interface is restarted and recovered. Source references required.}
 
 ## Appendix A. Fact table
 
-<!-- Every statement in this document traces to a row here — the
-     doc-fact-checker's input and the resume point. Sentences above keep
-     sources out of their flow; the rows hold them. -->
 | # | Claim | Source (repo:path:line / query / run output) |
 |---|---|---|
 | 1 | {…} | {…} |

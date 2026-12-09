@@ -84,15 +84,4 @@ If there is no relevant workspace or repository, return the Markdown in chat ins
 
 ## Final Checks
 
-Before completion, verify that:
-
-- Every substantive statement is traceable to the source.
-- Proposals are not presented as decisions.
-- Decisions contain outcomes rather than debate.
-- Confirmations describe existing truths rather than new commitments.
-- Every action has an owner and due date, using `TBD` when absent.
-- Open or deferred matters are not lost.
-- Names, dates, IDs, and technical terms match the source.
-- No unresolved template placeholders remain.
-- The output contains exactly the sections required by the selected detail level.
-- The destination and filename follow the user's request or the default save behavior.
+Before completion, re-check the output against the Accuracy Rules, and confirm that no template placeholders remain, the sections match the selected detail level, and the destination follows the user's request or the default save behavior.

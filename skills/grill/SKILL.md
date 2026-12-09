@@ -1,227 +1,101 @@
 ---
 name: grill
-description: Adversarial interrogation of the technical design before the implementation document is written - stress-test the TDD with concrete edge-case scenarios, fix the gaps the evidence can answer, and grill the user for the answers it cannot. Runs between /tech-design and /impl-plan; also usable on a change-request analysis for risky CRs.
+description: Adversarial interrogation of the technical design before the implementation document is written - stress-test the TDD with concrete edge-case scenarios, fix the gaps the evidence can answer, and grill the user for the answers it cannot. Runs between /tech-design and /impl-plan.
 argument-hint: "[task-id]"
 ---
 
 # /grill — the design survives the interview, or it changes
 
-> Framework files: `<root>` is what `ses root` prints — run it once. Every
-> framework script runs as `ses <command>` (`ses help` lists them). If `ses`
-> is not on PATH, use `python3 <skill-dir>/../../bin/ses` in its place —
-> `<skill-dir>` is the folder this SKILL.md was loaded from — here and for
-> every `ses` below. If neither runs, stop and ask the user (README →
-> Install); never guess another path.
+> `<root>` is what `ses root` prints. Run framework scripts as `ses <command>`;
+> without `ses` on PATH use `python3 <skill-dir>/../../bin/ses` (`<skill-dir>`
+> = this file's folder). If neither runs, stop and ask — never guess a path.
 
-The tech-design gates prove the TDD's claims are TRUE (fact-checker) and that
-scope is covered (traceability). This stage attacks COMPLETENESS: the cases
-nobody wrote down. Its output is a design with fewer surprises, and a log
-proving which scenarios were confronted.
+The fact-check proves the TDD's claims TRUE; this stage attacks its
+COMPLETENESS — the cases nobody wrote down.
 
-## 0. Preamble
+## 0. Start
 
-1. Load applicable lessons once step 3 has located `<ws>`:
-   `ses lessons grill --ws <ws>` — prior corrected assumptions and missed
-   edge cases are exactly the scenarios to re-run.
-2. Fresh context: the session that wrote the TDD is anchored on its own
-   reasoning and grills it least hard. If this conversation authored the
-   target document, say so and recommend a fresh session (or `/clear`)
-   before Phase 1; if the user declines, note it in the grill log header.
-3. Locate the workspace and gate, by pipeline (`ses status get <ws> pipeline`;
-   `<ws>` = `<workspace-root>/work/<id>`):
-   - **full**: `ses status require <ws> tech-design=approved`, then
-     `ses review current <ws> <ws>/tdd.md` — STATUS still reads approved
-     during an amendment, and the grill attacks only a TDD whose fact-check
-     is done. Grilling an unapproved draft is fine if the user asks — skip
-     both and record it in the grill log's header ("grilled an unapproved
-     TDD at user request").
-   - **change-request** (see "Use on change requests"):
-     `ses status require <ws> analyze=done`; the target is `analysis.md`.
-4. Read tdd.md (change request: analysis.md — see "Use on change
-   requests") and ASSUMPTIONS.md fully — they are what you attack. Read the
-   contract and research handoff summaries
-   (`ses handoff show <ws>/<doc>`), opening a full section
-   when a scenario needs its detail. With an approved functional design
-   (`<ws>/fdd.md`; approval in `ses status get <ws> fdd`), read its handoff
-   summary too — its business rules (BR#) and exceptions (EX#) are prime
-   scenario material. Also read the repo rules research
-   recorded (`<work-repo>` from STATUS.md — see
-   `<root>/core/repo-resolution.md`), and the affected code.
-5. Unknowns follow `<root>/core/decision-protocol.md`. In this
-   skill the bias flips: the whole point is to ASK — proceed-and-log is
-   reserved for trivia.
+1. Gate: `ses status require <ws> tech-design=approved`, then
+   `ses review current <ws> <ws>/tdd.md`. Grilling an unapproved draft at
+   the user's request is fine — note it in the grill log header.
+2. If this session wrote the TDD, say so and recommend a fresh session; note
+   a refusal in the log header.
+3. `ses lessons grill --ws <ws>` — past misses are the scenarios to re-run.
+   Unknowns per `<root>/core/decision-protocol.md`, with the bias flipped:
+   ask; proceed-and-log only trivia.
+4. Read tdd.md and ASSUMPTIONS.md in full, the contract and research
+   summaries, an approved FDD's summary (its BR# and EX# are prime
+   material), the repo rules, and the affected code.
 
-## 1. Phase 1 — self-grill (no user interruption yet)
+## 1. Self-grill
 
-Create `<ws>/grill-log.md` from
-`<root>/templates/grill-log.md`.
+Create `<ws>/grill-log.md` from `<root>/templates/grill-log.md`. Write at
+least one CONCRETE scenario per category, with the task's real objects
+("BALANCE_SNAPSHOT already has rows for the rerun date", not "idempotency");
+a category that cannot apply is `n/a` with a reason.
 
-Instantiate CONCRETE scenarios against the TDD from every category below,
-using the task's real objects — "what if BALANCE_SNAPSHOT already has rows
-for the rerun date", never "what about idempotency". Minimum one scenario per
-category; a category that truly cannot apply is marked `n/a` with a reason.
+- **Data** — nulls, empty sets, duplicates, zero rows, boundaries, volumes, bad formats
+- **Lifecycle** — rerun, restart after mid-run failure, concurrency, partial failure
+- **Interface** — old-format callers, missing or extra fields, consumers the
+  research missed (a broader `ses search` pattern is a new search), version skew
+- **Temporal** — date boundaries, month/year end, DST, late or backdated data
+- **Environment** — DB down mid-run, missing config, disk full, expired credentials
+- **Security/ops** — injection, grants, log noise or silence, alerting
+- **Deploy/rollback** — deploy during a run, ORA-04068, INVALID dependents,
+  lost grants, multi-repo order, rollback after a backfill ran
 
-- **Data**: nulls/empty sets, duplicates, zero-rows-affected, boundary values
-  (0, negative, max), unexpected volumes, bad encodings/formats
-- **Lifecycle**: rerun with same input (idempotency), restart after mid-run
-  failure, concurrent execution, partial success/failure ordering
-- **Interface**: callers sending the old format, missing/extra fields,
-  consumers NOT in the research call graph (search with broader patterns via
-  `ses search`; a research row is reused only for the same pattern, in a
-  repo whose sha is unchanged — a broader pattern is a new search),
-  contract version skew
-- **Temporal**: date boundaries, month/year-end, DST/timezone, late-arriving
-  or backdated data
-- **Environment**: DB unreachable mid-run, missing config/env var, disk
-  full/file undeliverable, credentials expired
-- **Security/ops**: injection surfaces, missing grants, log noise vs silence,
-  alerting on the new failure modes
-- **Deploy/rollback**: deploy while the batch is running, sessions holding
-  discarded package state (ORA-04068), dependents left INVALID after a
-  recompile, grants/synonyms lost on recreate, multi-repo deploy order and
-  the window between, rollback after a backfill or migration already ran
+Answer each from the TDD and the code, with a source. What the code or dev
+DB can answer is checked (`ses capture <ws>/evidence grill-<n> -- …`), not
+reasoned about. Verdicts:
 
-For each scenario, answer FROM the TDD and the code — with a source reference
-(TDD §, `<repo>:<path>:<line>`, or evidence). Decision-protocol §1 applies hard: if the
-code or dev DB can answer it, check it, don't reason about it — run queries
-through `ses capture <ws>/evidence grill-<n> -- …` so the cited evidence can
-be re-run. Verdicts:
+- `covered` — cite where.
+- `gap-fixed` — only when exactly one behaviour is defensible (a convention
+  or an outright defect, cited), the fix traces to an S#/A#, and it passes
+  decision-protocol §2. Edit the TDD now, plus a §7 `G<n>` entry when
+  testable. Any choice between behaviours is `ask-user`.
+- `ask-user` — needs knowledge or a choice the evidence can't settle.
+- `out-of-scope` — cite the exclusion; no exclusion → `ask-user`.
 
-- `covered` — the design handles it; cite where.
-- `gap-fixed` — only when ALL hold: exactly one defensible behaviour (a repo
-  convention or an outright defect — cite it); the fix traces to an existing
-  S#/A#; and it passes decision-protocol §2 (reversible, no data-changing or
-  external-contract surface). EDIT the TDD now — design section, plus a §7
-  Verification-approach entry `G<n>` (its grill-log row) when testable —
-  added to the row whose test proves it ("TS10, G3") or as a new row —
-  so /impl-plan plans a test for it — and log the fix. Any choice between
-  behaviours (replace, reject or merge?) is `ask-user`, however obvious.
-- `ask-user` — needs domain or business knowledge the repo cannot provide,
-  or a design choice the evidence cannot settle.
-- `out-of-scope` — a real scenario the scope contract excludes; cite the
-  exclusion. No exclusion covers it and the design doesn't handle it →
-  `ask-user`, never assumed out.
+Mark the "Upstream miss" column when an earlier stage should have caught
+it. Collect **terminology challenges**: a term with two readings, one the
+brief bends from its glossary entry, or one the design relies on that is
+only `from-code` or `unconfirmed`. They are always `ask-user`.
 
-A scenario that research or tech-design should have caught (a caller
-missed, a claim that proves wrong) gets its stage in the log's "Upstream
-miss" column — /retro turns those into lessons.
+## 2. Grill the user
 
-Also collect **terminology challenges**: any term the brief/TDD uses that has
-two defensible readings ("balance: ledger or available?"). Consult
-`<workspace-root>/work/domain-glossary.md` first — a documented, user-confirmed term with one
-meaning is not a challenge; a term the brief BENDS away from its entry, or an
-entry still `unconfirmed`, IS. An entry marked `from-code` was read from the
-code but never confirmed: when this design relies on it, it is a challenge
-too — the user's answer makes it `user-confirmed`. Surviving challenges are always
-`ask-user` — never resolve terminology by assumption.
+Interview until the `ask-user` list is empty. Ask concrete scenarios with a
+proposed default ("Rerun for a date with GBP rows — replace, reject or
+merge? The design replaces (tdd §4.2)."). One theme at a time, highest blast
+radius first, up to 4 questions a round; follow up until answered.
 
-## 2. Phase 2 — grill the user
+- Each answer lands at once: TDD section, §7 `G<n>` when testable, the grill
+  log. A term that holds in every repo goes to the glossary as
+  `user-confirmed`.
+- An answer that changes an approved FDD's rule or exception amends the FDD
+  first (/func-design "Changes after approval"); it is approved with the TDD
+  edits in §3.
+- The user may defer: record their words verbatim in the log and as a
+  PARKED.md P#, and add a TDD §11 risk ("Accepted by <who> on <date>: …").
+  Unanswered is not a terminal state.
 
-Take the `ask-user` list and interview the user until it is EMPTY:
+## 3. Close
 
-- Ask as concrete scenarios with the real objects and a proposed default
-  ("The extract reruns for a date that already has GBP rows — replace them,
-  reject the run, or merge? Current design silently replaces (tdd §4.2).").
-- Group by theme; one theme at a time, highest blast radius first
-  (data-changing and external-contract questions lead, so whatever is left
-  when the user tires is cheap) — through the harness's ask-user tool
-  where it has one, up to 4 questions per round. Do not dump twenty questions at once,
-  and do not stop at one round if answers spawn follow-ups — that's the
-  grilling.
-- Every answer lands immediately: TDD design section updated, §7 `G<n>` row
-  added when testable, terminology recorded in the grill log (and the TDD overview
-  if load-bearing). Resolved terms that hold in every repo also update
-  `<workspace-root>/work/domain-glossary.md` marked `user-confirmed` — that's how the next task
-  skips this question; a repo-specific answer stays in the TDD and grill log. An answer that changes a business rule or exception
-  of an approved FDD amends the FDD first; the TDD follows it, never leads.
-  The FDD amendment is checked as /func-design "Changes after approval"
-  says (scoped fact-check, both lints, handoff check), and it is approved
-  together with the TDD edits in §3 step 3 — one change list, one approval —
-  unless the user asks to approve the FDD on its own first.
-- The user may DEFER a question ("accept the risk", "later CR") — record the
-  user's words verbatim in the grill log and as a PARKED.md row, numbered P# (found during
-  grill), which is what /deliver's release notes and scope audit read, and
-  add a TDD §11 Risks row in plain words per `<root>/standards/writing.md`
-  (Mitigation: `Accepted by <who> on <date>: <what they accepted>`) — an
-  accepted risk is handed over, not forgotten.
-  Deferred is a user decision; unanswered is not a terminal state.
+1. Self-check against `<root>/checklists/grill.md`. Every TDD edit keeps the
+   summary current (its Verification line names every G#);
+   `ses handoff check <ws>/tdd.md` and `ses prose-lint <ws>/tdd.md` pass.
+2. An approved TDD the grill edited is re-approved: present ONE change list
+   (`#n · FDD|TDD § · before → after`, FDD rows first). A rejected edit is
+   reverted and goes back to `ask-user`.
+3. Fact-check the edits that stand, once, per `<root>/core/reviewers.md`
+   (target `tdd-grill`, scoped by `ses review changed <ws> <ws>/tdd.md`)
+   until `ses review require <ws> doc-fact-checker tdd-grill` passes. Then
+   note the re-approval in the TDD header and
+   `ses status set <ws> tech-design=approved --note "re-approved after grill, <n> edits"`
+   (an amended FDD: `ses status field <ws> fdd "approved <date> by <who> (amended after grill)"`).
+4. Seal the grill's evidence: `ses checkpoint seal <ws>`.
+5. `ses status set <ws> grill=done --next "Run /impl-plan."` (TDD grilled
+   unapproved: `--next "Get the TDD approved, then run /impl-plan."`). A
+   user who skips the grill: `grill="waived by <who> <date>: <reason>"`.
 
-## 3. Close the stage
-
-1. Self-check with `<root>/checklists/grill.md`.
-2. Every TDD edit updates the TDD's handoff summary in the same edit — its
-   Verification line names every `G#` row, which
-   `ses handoff check <ws>/tdd.md` enforces like A#; re-run it before
-   closing. Every edit is written to `<root>/standards/writing.md` like the
-   rest of the TDD; `ses prose-lint <ws>/tdd.md` must pass — fix it before
-   the fact-check, since a rewrite can change a meaning.
-3. An approved TDD the grill edited is re-approved, never silently changed —
-   whatever the size of the edits. Present ONE change list built from the
-   grill log's TDD- and FDD-changing rows (`#n · FDD|TDD § · before → after`,
-   one line each, the FDD rows first, since the TDD follows them), and say
-   that the edits are fact-checked once the user has decided, in step 4. One
-   approval covers both documents. An edit the user rejects is reverted and
-   its row goes back to `ask-user` — it is never fact-checked. No TDD
-   edits, or an unapproved TDD, needs no re-approval: go to step 4.
-4. If the grill edited the TDD (`gap-fixed`, user answers), fact-check the
-   edits that stand, once, after the user's decisions: run the procedure in
-   `<root>/com.github.copilot/agents/doc-fact-checker.agent.md` on tdd.md,
-   scoped to the edited sections — delegated per `<root>/core/reviewers.md`
-   ("Re-checks": one per gate).
-   `ses review changed <ws> <ws>/tdd.md` lists them; when the TDD's only
-   fact-check predates 0.18.0, take them from the grill log's TDD-changing
-   rows. A fix that adds a claim about existing behaviour is exactly what
-   the tech-design fact-check never saw. Keep each report the moment it
-   returns
-   (`ses review record <ws> doc-fact-checker tdd-grill --mode <mode> --doc <ws>/tdd.md --scope "§…" <report>`),
-   resolve all findings — a fix goes back to the user as its own change —
-   and re-check what changed until
-   `ses review require <ws> doc-fact-checker tdd-grill` passes. Then record
-   the re-approval, telling the user how the fact-check ran (name a
-   self-pass): a TDD header note (`re-approved after /grill <date>: <n> edits`) and
-   `ses status set <ws> tech-design=approved --note "re-approved after grill, <n> edits"`;
-   an FDD amended in the same list gets its header note and
-   `ses status field <ws> fdd "approved <date> by <who> (amended after grill)"`.
-5. Seal the evidence the grill's probes produced — the TDD and grill log
-   now cite it: `ses checkpoint seal <ws>`.
-6. Record (full pipeline):
-   `ses status set <ws> grill=done --next "Run /impl-plan."` — or, when the
-   TDD was grilled unapproved, `--next "Get the TDD approved (/tech-design
-   §2 steps 5-6), then run /impl-plan."`, since /impl-plan gates on that
-   approval. If the user explicitly skipped the grill:
-   `grill="waived by <who> <date>: <reason>"`. A change request closes as
-   "Use on change requests" says.
-
-## Use on change requests
-
-For a borderline CR (escalation factors near the threshold in
-/change-request §1), run this skill against `analysis.md` instead of a TDD.
-Run it after the mini scope contract (/change-request §2) is drafted and
-before the user approves it, so one approval covers the grill's edits. The
-categories, verdicts and both phases are unchanged; these parts differ:
-
-- **Inputs** (§0.4): analysis.md and ASSUMPTIONS.md; there is no contract,
-  research or FDD summary to read.
-- **Traceability**: the mini contract's **Change** bullets carry no IDs, so
-  a `gap-fixed` fix traces to one of them instead of an S#, and is edited
-  into analysis.md. A testable fix or answer adds the next acceptance criterion
-  A# tagged `(grill #<n>)` instead of a TDD §7 `G<n>` row. An
-  `out-of-scope` verdict cites a **Not changing** bullet. An answer that
-  pushes the change past the escalation rule stops the grill: tell the user.
-- **Deferrals**: the user's words go verbatim into the grill log and
-  PARKED.md, plus a line under a **Risks** heading in the mini contract.
-- **Closing** (§3): skip the tdd.md steps (handoff check, prose-lint,
-  `tech-design` re-approval). If an edit added a claim about existing
-  behaviour, fact-check the edited analysis.md sections (doc-fact-checker,
-  scoped; record it as target `analysis` with `--doc <ws>/analysis.md`). If `mini-contract` was already approved and the grill changed
-  it, present the change list and re-approve once:
-  `ses status set <ws> mini-contract=approved --note "re-approved after grill, <n> edits"`.
-  A change-request pipeline has no grill stage: write the grill log's Close
-  line ("grill done on analysis.md: <n> scenarios, <m> answered by user")
-  and continue at /change-request §2 (approval) or §3.
-
-## Fault tolerance
-
-grill-log.md is the resume point: scenarios already verdicted are skipped on
-re-run; an interrupted phase 2 resumes from the first `ask-user` row without
-an answer.
+grill-log.md is the resume point: verdicted scenarios are skipped; phase 2
+resumes at the first unanswered `ask-user` row.

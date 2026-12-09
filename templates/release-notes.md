@@ -16,15 +16,13 @@
 
 ## Deployment
 
-<!-- Written out in full from impl-doc.md §4 — the impl doc is agent-only
-     and is not handed over. -->
+<!-- In full, from impl-doc §4: the impl doc is not handed over. -->
 {Ordered deployment steps, with the environment prerequisites and the check
 to run after each step.}
 
 ## Rollback
 
-<!-- Written out in full from impl-doc.md §5, so operations can act on
-     this document alone. -->
+<!-- In full, from impl-doc §5. -->
 {Ordered rollback steps for each repo, in reverse deployment order.}
 
 ## Verification evidence
@@ -38,8 +36,6 @@ one row per test case, each linked to the data it captured.
 
 ## Known limitations / follow-ups
 
-<!-- Include the PARKED.md items handed over for future triage, each written
-     as a fact about the system. Name every acceptance row the user waived
-     unverified (`ses coverage` lists them) and the check still to run. -->
+<!-- PARKED.md follow-ups, and every row waived unverified (ses coverage). -->
 {Limitations and follow-up work that the team that runs the system must know
 about.}
