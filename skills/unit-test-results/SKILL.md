@@ -8,7 +8,8 @@ argument-hint: "[task-id] [--check] [--ods]"
 
 > `<root>` is what `ses root` prints. Run framework scripts as `ses <command>`;
 > without `ses` on PATH, resolve `python3 <skill-dir>/../../bin/ses`
-> (`<skill-dir>` = this file's folder) to one absolute command and reuse it.
+> (`<skill-dir>` = this file's folder) to one absolute command and reuse it;
+> `ses-capture` sits beside `ses` and resolves the same way.
 > If neither runs, stop and ask — never guess a path. Read each
 > `<root>/core/…` file this skill cites before acting on it, and re-read this
 > file after a context compaction or in a new session. The workspace and git
@@ -35,12 +36,12 @@ time; nothing can be added later.
 
 ## 1. Capture (while each test runs)
 
-1. **Capture the rows it read and produced** through `ses capture`, named
+1. **Capture the rows it read and produced** through `ses-capture`, named
    `<run>-T<n>-<what>` (`<run>` = `tests-<date>`, or `cr` with `A<n>`):
    - **CSV** (preferred) — `--ext csv` with a script printing CSV
      (`SET MARKUP CSV ON QUOTE ON` in SQL*Plus 12.2+, `SET SQLFORMAT CSV` in
      SQLcl, plus `SET FEEDBACK OFF`, `SET PAGESIZE 50000`):
-     `ses capture <ev> tests-<date>-T1-actual --ext csv -- sqlplus -s "$SES_DB_CONN" @t1_actual.sql`.
+     `ses-capture <ev> tests-<date>-T1-actual --ext csv -- sqlplus -s "$SES_DB_CONN" @t1_actual.sql`.
    - **SQL*Plus/SQLcl default output** — headings on; each column at least
      as wide as its heading (`COLUMN status FORMAT A10`).
    - **Input rows** the same way (`-T1-data`), and an **expected table**

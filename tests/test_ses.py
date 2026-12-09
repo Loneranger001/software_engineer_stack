@@ -27,6 +27,21 @@ class DispatchTest(unittest.TestCase):
             r = subprocess.run([sys.executable, str(link), "root"], capture_output=True, text=True)
             self.assertEqual(r.stdout.strip(), str(ROOT))
 
+    def test_capture_is_its_own_command(self):
+        # `ses-capture` runs any command, so an approval rule for `ses` must not cover it.
+        r = ses("capture", "ev", "x", "--", "true")
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("ses-capture", r.stderr)
+        with tempfile.TemporaryDirectory() as tmp:
+            link = Path(tmp) / "ses-capture"                  # works from PATH, like ses
+            link.symlink_to(ROOT / "bin" / "ses-capture")
+            ev = Path(tmp) / "ev"
+            r = subprocess.run([sys.executable, str(link), str(ev), "t1", "--", "echo", "hi"],
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn("hi", (ev / "raw" / "t1.log").read_text())
+        self.assertTrue(os.access(ROOT / "bin" / "ses-capture", os.X_OK))
+
     def test_every_command_maps_to_a_script(self):
         help_text = ses("help").stdout
         cmds = [l.split()[0] for l in help_text.split("Commands:", 1)[1].splitlines() if l.strip()]

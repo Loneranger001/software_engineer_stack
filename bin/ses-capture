@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+"""ses-capture — run a command, keep its full log as evidence, print a bounded summary.
+
+It runs whatever follows `--` (SQL*Plus, ssh, the code under test), so it is its
+own executable rather than a `ses` subcommand: a harness rule that auto-approves
+`ses` then never approves an arbitrary command, and every capture is asked for.
+
+Usage: ses-capture <evidence-dir> <name> [--tail N] [--grep REGEX] [--ext EXT] -- <command> [args...]
+(details: scripts/capture.sh)
+"""
+import os
+import shutil
+import sys
+from pathlib import Path
+
+ROOT = Path(os.path.realpath(__file__)).parent.parent
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help", "help"):
+        print(__doc__.strip())
+        sys.exit(0)
+    sh = shutil.which("sh") or "/bin/sh"
+    sys.stdout.flush()
+    os.execv(sh, [sh, str(ROOT / "scripts" / "capture.sh"), *sys.argv[1:]])

@@ -8,7 +8,8 @@ argument-hint: "[task-id]"
 
 > `<root>` is what `ses root` prints. Run framework scripts as `ses <command>`;
 > without `ses` on PATH, resolve `python3 <skill-dir>/../../bin/ses`
-> (`<skill-dir>` = this file's folder) to one absolute command and reuse it.
+> (`<skill-dir>` = this file's folder) to one absolute command and reuse it;
+> `ses-capture` sits beside `ses` and resolves the same way.
 > If neither runs, stop and ask — never guess a path. Read each
 > `<root>/core/…` file this skill cites before acting on it, and re-read this
 > file after a context compaction or in a new session. The workspace and git
@@ -42,7 +43,7 @@ finding traceable to a source.
    the files that matter (`git -C <repo> grep -n -e <pattern> -- <path>`).
 3. **Data model**: columns, constraints, indexes, and row volumes where
    `$SES_DB_CONN` is reachable — queries through
-   `ses capture <ws>/evidence research-<name> -- <command>`.
+   `ses-capture <ws>/evidence research-<name> -- <command>`.
 4. **Repo rules** that bind this change; two rules files that disagree are a
    question.
 5. **Terms**: ground every `research target` term in every repo — tables,

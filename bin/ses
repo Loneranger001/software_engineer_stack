@@ -11,6 +11,9 @@ Usage:
   ses root                 print the framework root (templates/, core/, checklists/, ...)
   ses <command> [args...]  run a framework script (commands below)
   ses help
+
+Evidence capture is the separate `ses-capture` beside this file: it runs any
+command, so approving `ses` must never approve it.
 """
 from __future__ import annotations
 
@@ -33,7 +36,6 @@ COMMANDS = {
     "review": ("review.py", "keep reviewer reports (and how they ran) on disk; gate on the latest; scope re-checks; is a doc's check current"),
     "search": ("xsearch.py", "count-first search across every analyzed repo"),
     "review-diff": ("review-diff.sh", "stat-first, file-by-file review of a branch"),
-    "capture": ("capture.sh", "run a command, keep the full log, print a bounded summary"),
     "repo-rules": ("repo-rules.sh", "a repo's own rules files and tooling configs"),
     "list-repos": ("list-repos.sh", "every repo under a folder (analysis scope)"),
     "workspace-root": ("workspace-root.sh", "where a task's work/ folder goes"),
@@ -73,6 +75,10 @@ def main(argv: list[str]) -> int:
         return 0
     if cmd in COMMANDS:
         return run_script(cmd, rest)
+    if cmd == "capture":
+        print("error: capture is its own command, `ses-capture` (beside `ses`), so that "
+              "approving `ses` never approves the command it runs", file=sys.stderr)
+        return 2
     print(f"error: unknown command '{cmd}'", file=sys.stderr)
     return usage(2)
 

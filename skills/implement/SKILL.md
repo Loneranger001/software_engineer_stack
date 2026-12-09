@@ -8,7 +8,8 @@ argument-hint: "[task-id]"
 
 > `<root>` is what `ses root` prints. Run framework scripts as `ses <command>`;
 > without `ses` on PATH, resolve `python3 <skill-dir>/../../bin/ses`
-> (`<skill-dir>` = this file's folder) to one absolute command and reuse it.
+> (`<skill-dir>` = this file's folder) to one absolute command and reuse it;
+> `ses-capture` sits beside `ses` and resolves the same way.
 > If neither runs, stop and ask — never guess a path. Read each
 > `<root>/core/…` file this skill cites before acting on it, and re-read this
 > file after a context compaction or in a new session. The workspace and git
@@ -68,7 +69,7 @@ For each step N, in order, in the worktree of the repo it names:
    the standard that governs it. Fix violations now; a breach the file's
    convention carries stays, with a PARKED.md line.
 3. **Verify** with the step's Verify column and the /verify-code recipes,
-   every command through `ses capture` with log names `step<N>-…`. Write
+   every command through `ses-capture` with log names `step<N>-…`. Write
    `evidence/step<N>-<desc>.txt` from `<root>/templates/test-evidence.md`,
    including the Rules check.
 4. **On failure** fix, rules-check the fix, re-verify. If the fix breaks the
@@ -94,7 +95,7 @@ dev". A rollback that cannot be made to work goes to the user as a risk.
 
 ## 3. Test plan
 
-Run the full impl-doc test plan through `ses capture` with log names
+Run the full impl-doc test plan through `ses-capture` with log names
 `tests-<date>-…`; write `evidence/tests-<date>.txt` with one Result row per
 T#: outcome (PASS, FAIL, PARTIAL, NOT-RUN), mode, and `Expected from` — the
 scenario, spec or a fixture, never the code under test. Capture each T#'s

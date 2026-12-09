@@ -48,9 +48,9 @@ Walkthrough of a whole task: [docs/walkthrough.md](docs/walkthrough.md).
    copilot plugin install software-engineer-stack@se-stack
    ```
    Or run the same two as `/plugin marketplace add …` and `/plugin install …` in a Copilot chat. VS Code: enable `chat.plugins.enabled`; it picks up CLI installs (`~/.copilot/installed-plugins/`).
-3. **Check:** `copilot skill list` shows the 15 skills; `/agent` lists `scope-auditor`, `code-reviewer`, `doc-fact-checker`.
-4. **Put `ses` on PATH** (recommended — Copilot doesn't put plugin executables on PATH, and without this every call is a long `python3 …/bin/ses` path):
-   `ln -s ~/.copilot/installed-plugins/se-stack/software-engineer-stack/bin/ses ~/.local/bin/ses`
+3. **Check:** `copilot skill list` shows the 15 skills; `/agent` lists the three reviewers. Plugin skills and agents carry the plugin's prefix — `/software-engineer-stack:intake`, `software-engineer-stack:code-reviewer` — which this README drops for short.
+4. **Put `ses` and `ses-capture` on PATH** (recommended — Copilot doesn't put plugin executables on PATH, and without this every call is a long `python3 …/bin/ses` path that no approval rule can match):
+   `ln -s ~/.copilot/installed-plugins/se-stack/software-engineer-stack/bin/ses* ~/.local/bin/`
 5. Export the environment variables below in your shell profile, then restart Copilot / VS Code.
 
 Nothing is installed per work repo. Update with `copilot plugin update software-engineer-stack` (VS Code: **Chat: Update Plugins**).
@@ -61,7 +61,7 @@ Nothing is installed per work repo. Update with `copilot plugin update software-
 | `SES_KSH_HOST` | Optional `user@host` for running KSH over ssh |
 | `SES_PY` | The work repo's Python interpreter |
 | `SES_WORKSPACE_ROOT` | Only to put task workspaces somewhere other than the folder holding your repos |
-| `SES_REDACT_VARS` | Extra secret variables for `ses capture` to redact (credential-looking ones are redacted already) |
+| `SES_REDACT_VARS` | Extra secret variables for `ses-capture` to redact (credential-looking ones are redacted already) |
 
 Without the verification variables, `/verify-code` falls back to static checks and says so.
 
@@ -102,35 +102,34 @@ work/PROJ-123/
 **Harness.** Run it in the Copilot harness: the Copilot CLI, the Copilot app, or VS Code with the session target set to **Copilot**. They share one runtime and read the same plugin and files, so a task started in one continues in another, and a VS Code session keeps running after its window closes. VS Code's Local harness is deprecated (removed by February 2027), has no Fusion, and is untested here. The **Cloud** target (the cloud agent) checks out one repo and starts fresh each run, so the workspace doesn't outlive the session — run lifecycle tasks locally.
 
 **Fusion.** Copilot Fusion picks the models for each prompt at the effort level you choose. The framework suits it: gates, coverage, evidence hashes and handoff checks are scripts, so no model can skip a gate — routing changes only the quality of what reaches it. What to do about the rest:
-- *Choose the effort per stage.* Standard for /understand, /document, /meeting-minutes and small change requests; High (Pro+ and up) for /tech-design, /grill, /impl-plan and /func-design. Routing reads your prompt, not the repo, so give the stage a line of context — `/tech-design ABC-12: two repos, the batch restart is the hard part` — not a bare command.
-- *Pin a model for /implement and /verify-code.* Fusion can discard a draft and escalate without undoing what the draft did, and here a draft runs SQL on the dev schema and makes checkpoint commits. Skills check the workspace and git before redoing a step, and you approve every `ses capture`, but a fixed model removes the case.
+- *Choose the effort per stage.* Standard for /understand, /document, /meeting-minutes and small change requests; High (Pro+ and up) for /tech-design, /grill, /impl-plan and /func-design. In the CLI: `copilot --model fusion`, and `copilot config fusionTier high` (or the `/model` picker). Routing reads your prompt, not the repo, so give the stage a line of context — `/tech-design ABC-12: two repos, the batch restart is the hard part` — not a bare command.
+- *Pin a model for /implement and /verify-code.* Fusion can discard a draft and escalate without undoing what the draft did, and here a draft runs SQL on the dev schema and makes checkpoint commits. Skills check the workspace and git before redoing a step, and you approve every `ses-capture`, but a fixed model (`/model <name>`) removes the case.
 - *Expect earlier compaction.* Fusion reports the smallest context window among its models. Skills re-read themselves after a compaction and stages hand off through ≤40-line summaries, so nothing is lost; one session per gate keeps it rare.
 - *Fusion's critique isn't a review.* It improves an answer; it doesn't check it against the contract or record a verdict, so the reviewer gates still run. Fusion doesn't start subagents — reviewers run as ordinary ones.
 
-**Cost.** AI credits are billed by tokens at each model's rate (under Fusion, every model it uses), so the bill follows context, not prompts. The framework keeps context small on purpose — handoff summaries instead of whole documents, scripts instead of reasoning for mechanical checks, short skill descriptions — so don't paste documents into chat that a stage would read anyway. `chat.subagents.showCreditUsage` shows what reviewers cost in VS Code.
+**Cost.** AI credits are billed by tokens at each model's rate (under Fusion, every model it uses), so the bill follows context, not prompts. The framework keeps context small on purpose — handoff summaries instead of whole documents, scripts instead of reasoning for mechanical checks, short skill descriptions — so don't paste documents into chat that a stage would read anyway. Cap a CLI session with `--max-ai-credits <n>` (or `/limits`); reviewers count against it. `chat.subagents.showCreditUsage` shows what reviewers cost in VS Code.
 
-**Approvals.** A stage runs dozens of `ses` commands. With `ses` on PATH, auto-approve them except `ses capture`, which runs whatever follows `--` (SQL*Plus, ssh, the code under test), and keep `git push` manual. Don't use Allow all or Autopilot for lifecycle tasks.
+**Approvals.** A stage runs dozens of `ses` commands; with `ses` on PATH, auto-approve them. Evidence capture is deliberately a separate command, `ses-capture` — it runs whatever follows `--` (SQL*Plus, ssh, the code under test) — so it keeps asking, as does `git push`. Don't use Allow all or Autopilot for lifecycle tasks.
 
 ```sh
-copilot --allow-tool 'shell(ses)' --deny-tool 'shell(ses capture)' --deny-tool 'shell(git push)'
+copilot --allow-tool 'shell(ses)'    # matches the command name: ses-capture and git push still ask
 ```
 
 ```jsonc
 // VS Code User settings.json (not Workspace)
 "chat.tools.terminal.autoApprove": {
-  "/^ses (?!capture\\b)/": true,
-  "git push": false
+  "/^ses\\s/": true
 }
 ```
 
-With the agent sandbox on, `ses capture` (network to the dev DB or ssh host) and `/retro` (writes `~/.ses/lessons.md`) need Allow Outside Sandbox, and the folder holding your repos must be the open workspace so `work/` is inside it.
+With the agent sandbox on, `ses-capture` (network to the dev DB or ssh host) and `/retro` (writes `~/.ses/lessons.md`) need Allow Outside Sandbox, and the folder holding your repos must be the open workspace so `work/` is inside it.
 
 **Sessions.** The harness owns the conversation (`copilot --resume`, the session list in VS Code or the app); the workspace owns the task. Any stage resumes in a new session from STATUS.md, the handoff summaries and, for `/implement`, the checkpoint commits. Start a new session before `/grill` and `/impl-plan`, so the session that wrote a document isn't the one judging it.
 
-**Reviewers** are Copilot custom agents with read-only tools (`read`, `search`, `execute`). A stage delegates to them as subagents; where it can't, it says so before falling back to a self-pass, and you can run the reviewer yourself in a separate session (`/agent`, or the agent picker in VS Code).
+**Reviewers** are Copilot custom agents with read-only tools (`read`, `search`, `execute`). A stage delegates to them as subagents; where it can't, it says so before falling back to a self-pass, and you can run the reviewer yourself in a separate session (`/agent`, or the agent picker in VS Code). To run reviewers on a model of your choosing — say, a different family from the one writing the code — set it per agent with `/subagents` in the CLI.
 
 **Troubleshooting.**
-- *A skill appears twice, or the wrong one runs* — the plugin is installed twice (`copilot plugin list`; uninstall one), or a personal or repo skill has the same name; remove or rename it. VS Code shows plugin skills with the plugin's prefix (`software-engineer-stack:intake`).
+- *A skill appears twice, or the wrong one runs* — the plugin is installed twice (`copilot plugin list`; uninstall one), or a personal or repo skill has the same name (the first one Copilot finds wins); remove or rename it.
 - *No skills, reviewers or Fusion in VS Code* — the session is on the Local harness; set the session target to Copilot.
 - *Old `.github/` adapter files in a work repo* (marked `generated by software-engineer-stack scripts/build_copilot.py`, from versions up to 0.6) — delete them; `ses repo-rules` and `ses review-diff` skip them meanwhile.
 - *A stage stops on exit 3* — a gate isn't met; `ses status show <ws>` says which and what's next.

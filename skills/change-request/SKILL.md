@@ -8,7 +8,8 @@ argument-hint: <change description or CR reference> [task-id]
 
 > `<root>` is what `ses root` prints. Run framework scripts as `ses <command>`;
 > without `ses` on PATH, resolve `python3 <skill-dir>/../../bin/ses`
-> (`<skill-dir>` = this file's folder) to one absolute command and reuse it.
+> (`<skill-dir>` = this file's folder) to one absolute command and reuse it;
+> `ses-capture` sits beside `ses` and resolves the same way.
 > If neither runs, stop and ask — never guess a path. Read each
 > `<root>/core/…` file this skill cites before acting on it, and re-read this
 > file after a context compaction or in a new session. The workspace and git
@@ -78,7 +79,7 @@ On approval: `ses status set <ws> mini-contract=approved --note "by <who>"`.
 
 1. /verify-code recipes on every changed file, in `<wt>`, plus the
    regression checks for each impacted caller.
-2. Every command through `ses capture` with log names `cr-…`; evidence per
+2. Every command through `ses-capture` with log names `cr-…`; evidence per
    `<root>/templates/test-evidence.md`, one Result row per A# with outcome,
    mode and `Expected from`. Capture each A#'s data and Test cases row per
    `<root>/skills/unit-test-results/SKILL.md` §1, then

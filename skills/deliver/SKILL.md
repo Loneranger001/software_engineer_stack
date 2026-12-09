@@ -8,7 +8,8 @@ argument-hint: "[task-id]"
 
 > `<root>` is what `ses root` prints. Run framework scripts as `ses <command>`;
 > without `ses` on PATH, resolve `python3 <skill-dir>/../../bin/ses`
-> (`<skill-dir>` = this file's folder) to one absolute command and reuse it.
+> (`<skill-dir>` = this file's folder) to one absolute command and reuse it;
+> `ses-capture` sits beside `ses` and resolves the same way.
 > If neither runs, stop and ask — never guess a path. Read each
 > `<root>/core/…` file this skill cites before acting on it, and re-read this
 > file after a context compaction or in a new session. The workspace and git

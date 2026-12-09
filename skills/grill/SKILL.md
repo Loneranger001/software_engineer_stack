@@ -8,7 +8,8 @@ argument-hint: "[task-id]"
 
 > `<root>` is what `ses root` prints. Run framework scripts as `ses <command>`;
 > without `ses` on PATH, resolve `python3 <skill-dir>/../../bin/ses`
-> (`<skill-dir>` = this file's folder) to one absolute command and reuse it.
+> (`<skill-dir>` = this file's folder) to one absolute command and reuse it;
+> `ses-capture` sits beside `ses` and resolves the same way.
 > If neither runs, stop and ask — never guess a path. Read each
 > `<root>/core/…` file this skill cites before acting on it, and re-read this
 > file after a context compaction or in a new session. The workspace and git
@@ -49,7 +50,7 @@ a category that cannot apply is `n/a` with a reason.
   lost grants, multi-repo order, rollback after a backfill ran
 
 Answer each from the TDD and the code, with a source. What the code or dev
-DB can answer is checked (`ses capture <ws>/evidence grill-<n> -- …`), not
+DB can answer is checked (`ses-capture <ws>/evidence grill-<n> -- …`), not
 reasoned about. Verdicts:
 
 - `covered` — cite where.

@@ -8,7 +8,8 @@ argument-hint: "<task-id> | brief <path> | as-built <component> | change <repo> 
 
 > `<root>` is what `ses root` prints. Run framework scripts as `ses <command>`;
 > without `ses` on PATH, resolve `python3 <skill-dir>/../../bin/ses`
-> (`<skill-dir>` = this file's folder) to one absolute command and reuse it.
+> (`<skill-dir>` = this file's folder) to one absolute command and reuse it;
+> `ses-capture` sits beside `ses` and resolves the same way.
 > If neither runs, stop and ask — never guess a path. Read each
 > `<root>/core/…` file this skill cites before acting on it, and re-read this
 > file after a context compaction or in a new session. The workspace and git
@@ -103,7 +104,7 @@ decide. The handoff summary and Appendix A are exempt.
    schedules, data, outputs and consumers, error paths — searched across
    every repo with `ses search --ws <ws> --ref mainline`.
 3. Confirm every table, column and code value against the schema (DDL in
-   the repo, or the live dictionary through `ses capture`). New ones are
+   the repo, or the live dictionary through `ses-capture`). New ones are
    marked `new` and must not collide.
 4. Build Appendix A (claim → source) as you go. Change mode cites the head
    commit for "after", the base commit for "before".

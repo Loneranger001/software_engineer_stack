@@ -8,7 +8,8 @@ argument-hint: <file(s) or directory to verify> [--task <task-id>]
 
 > `<root>` is what `ses root` prints. Run framework scripts as `ses <command>`;
 > without `ses` on PATH, resolve `python3 <skill-dir>/../../bin/ses`
-> (`<skill-dir>` = this file's folder) to one absolute command and reuse it.
+> (`<skill-dir>` = this file's folder) to one absolute command and reuse it;
+> `ses-capture` sits beside `ses` and resolves the same way.
 > If neither runs, stop and ask — never guess a path. Read each
 > `<root>/core/…` file this skill cites before acting on it, and re-read this
 > file after a context compaction or in a new session. The workspace and git
@@ -25,14 +26,14 @@ into the task's `evidence/`, or `./verify-evidence/` standalone.
   (`ses status get <ws> worktree.<repo-name>`). Run the repo's own tooling
   first (`tooling:` lines from `ses repo-rules <repo> <files>`).
 - Every command through
-  `ses capture <evidence-dir> <run>-<file>-<check> --grep '<errors>' -- <command>`,
+  `ses-capture <evidence-dir> <run>-<file>-<check> --grep '<errors>' -- <command>`,
   `<run>` being the caller's prefix (`step<N>`, `tests-<date>`, `cr`). Never
   reuse a name whose log a commit has hashed. The summary goes into the
   evidence file; open a raw log only to diagnose, with `grep -n`/`sed -n`.
   Error patterns: PL/SQL and SQL `'ORA-|PLS-|SP2-|Warning'`; KSH
   `'syntax error|not found|SC[0-9]+'`; Python `'FAILED|ERROR|Traceback|error:'`.
 - Environment: `SES_DB_CONN` (dev connect string), `SES_KSH_HOST`
-  (`user@host`, optional), `SES_PY` (the repo's interpreter). `ses capture`
+  (`user@host`, optional), `SES_PY` (the repo's interpreter). `ses-capture`
   redacts credential-looking variables; add others to `SES_REDACT_VARS`.
 - Unset or unreachable → static fallback, recorded as
   `mode: static-fallback` with the reason; tell the user which live checks
