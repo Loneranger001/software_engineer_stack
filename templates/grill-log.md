@@ -3,9 +3,10 @@
 > Completeness evidence for the TDD: every adversarial scenario confronted,
 > and what happened to it. Produced by /grill between tech-design and
 > impl-plan. Verdicts: covered | gap-fixed | out-of-scope | ask-user →
-> answered | deferred. A testable gap-fixed or answered row #n becomes TDD
-> §7 entry `G<n>`, in its own row or listed with the criteria its test also
-> proves (change request: an acceptance criterion A# tagged `(grill #n)`).
+> answered | deferred; Subtraction rows: keep | cut | ask-user → kept |
+> cut. A testable gap-fixed or answered row #n becomes TDD §7 entry `G<n>`,
+> in its own row or listed with the criteria its test also proves (change
+> request: an acceptance criterion A# tagged `(grill #n)`).
 
 - Target: {tdd.md | analysis.md (change request)} as of {date}
 - Grilled: {date} — phase 2 rounds: {n}
@@ -37,6 +38,22 @@
 | security/ops | {#s} | |
 | deploy/rollback | {#s} | |
 
+## Subtraction
+
+<!-- What TDD §4–§5 adds (change request: the change analysis.md proposes,
+     traced to brief.md or a `(grill #n)` A#): one row per object added or changed (a new table
+     with its columns is one row), and one per parameter, config entry,
+     abstraction, extension point, retry or validation mechanism. Needed
+     by: S#, A#, FR#, TS#, G#, an approved FDD's BR# or EX#, a repo rule or
+     convention, or a framework rule — `—` when nothing needs it. # continues
+     the scenario numbering, so the change list's #n names either. A cut is
+     a TDD edit and goes in the change list; a user who will not decide an
+     ask-user row keeps it (kept, their words in Note). -->
+| # | TDD § | Element | Needed by | Verdict | Note |
+|---|---|---|---|---|---|
+| {9} | {§4.1} | {PKG_ORDER_EDI.send p_retry_count, default 3} | {—} | {cut} | {only caller passes 3; the scheduler reruns a failed job} |
+| {10} | {§5} | {ORDHEAD.EDI_SENT_DATE} | {A1} | {keep} | {—} |
+
 ## Terminology resolutions
 
 | Term | Ambiguity | Resolution (user, date) | Recorded in |
@@ -51,4 +68,4 @@
 
 ## Close
 
-{grill done on {tdd.md | analysis.md}: {n} scenarios, {m} answered by user, {k} deferred}
+{grill done on {tdd.md | analysis.md}: {n} scenarios, {m} answered by user, {k} deferred | stopped {date}: user chose §10 {alternative}}

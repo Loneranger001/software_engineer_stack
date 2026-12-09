@@ -14,17 +14,20 @@
 
 ## Structure
 
-- One package per file pair: `<name>.pks` (spec) / `<name>.pkb` (body); spec
-  documents each public routine (purpose, params, raises).
-- Header block per object: purpose, author, change history table.
+- One package per file pair: `<name>.pks` (spec) / `<name>.pkb` (body); the
+  spec comments a public routine only with what its name and signature don't
+  say: side effects, exceptions raised, transaction behaviour.
+- A header comment per object with its purpose. No change-history table:
+  git keeps the history.
 - No business logic in triggers beyond delegation to a package.
 
 ## Error handling
 
 - Never `WHEN OTHERS THEN NULL`. `WHEN OTHERS` must log (with `SQLERRM` and
   context) and `RAISE`/`RAISE_APPLICATION_ERROR`.
-- Use named exceptions for expected conditions; reserve -20000..-20999 with a
-  package-level error-code map.
+- Use named exceptions for expected conditions; application error codes in
+  -20000..-20999, with a package-level error-code map once a package raises
+  more than one.
 - Bulk operations: `SAVE EXCEPTIONS` with per-row error logging where partial
   success is acceptable; otherwise fail the batch atomically.
 
