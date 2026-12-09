@@ -35,7 +35,7 @@ CANONICAL_DIRS = ("skills", "agents", "templates", "checklists", "core", "bin",
                   "parked")
 CANONICAL_FILES = ("README.md", "AGENTS.md", "plugin.json")
 # install copies that framework versions up to 0.6 generated; an edit there never lasted
-GENERATED_PREFIXES = ("copilot/", ".github/prompts/", ".github/skills/", ".github/agents/",
+GENERATED_PREFIXES = ("copilot/", ".github/skills/", ".github/agents/",
                       ".github/copilot-instructions.md", ".github/se-stack/")
 STAGES = ("intake", "research", "func-design", "tech-design", "grill", "impl-plan", "implement",
           "deliver", "change-request", "document", "understand", "verify", "any")
